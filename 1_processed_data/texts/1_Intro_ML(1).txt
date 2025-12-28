@@ -1,0 +1,461 @@
+Année Universitaire 2025-2026
+Auditoire : 2 IDSD
+Cours : Machine Learning
+Introduction au
+Machine Learning
+Bassem Ben Hamed
+Prof. des Univ. à l’ENET’Com
+Département Math. & BI
+Machine Learning avec Python. Bassem Ben Hamed. Page 1
+Machine Learning est partout
+Machine Learning avec Python. Bassem Ben Hamed. Page 2
+Application : Détection de Spam
+C’est une tâche de classification binaire :
+❖
+Assigné un des deux labels (Oui/Non) à
+l’entrée (ici, c’est un email).
+La classification nécessite un modèle (un
+❖
+classifieur) pour déterminer quel label
+assigné à chaque item.
+On va étudier des algorithmes et
+❖
+techniques pour concevoir de tels modèles
+à partir des données.
+Documents (Politique, Science, Finance, etc.)
+❖
+Images (Chien, Chat, etc.)
+❖
+Phrases (Positive, Négative)
+❖
+Tumeurs (Bénigne, Maligne)
+❖
+Machine Learning avec Python. Bassem Ben Hamed. Page 3
+Application : Reconnaissance d’objets
+Machine Learning avec Python. Bassem Ben Hamed. Page 4
+Qu'est-ce que le Machine Learning ?
+L'apprentissage est tout processus par lequel un système
+❖
+améliore les performances de l’expérience. Herbert Simon
+Le Machine Learning est l'étude d’algorithmes qui
+❖
+améliorent leurs performances P à une tâche T avec une
+expérience E. Ainsi, un problème de Machine Learning
+est bien défini par la donnée de <P,T,E>. Tom Mitchell
+(1998)
+Machine Learning avec Python. Bassem Ben Hamed. Page 5
+Programmation traditionnelle
+Machine Learning
+Machine Learning avec Python. Bassem Ben Hamed. Page 6
+Pourquoi étudier le Machine Learning ?
+Une percée dans le Machine Learning vaudrait dix Microsoft. Bill Gates,
+Président, Microsoft.
+Machine Learning est le prochain internet. Tony Tether, Directeur,
+DARPA.
+Machine Learning va entraîner une véritable révolution. Greg
+Papadopoulos, Directeur technique, Sun.
+Machine Learning est la discontinuité d’aujourd’hui. Jerry Yang,
+Président directeur général, Yahoo.
+Machine Learning avec Python. Bassem Ben Hamed. Page 7
+Quand utiliser le Machine Learning ?
+Machine Learning est utilisé lorsque :
+Il n’y a pas d’expertise humaine (Navigation sur Mars)
+-
+Les humains ne peuvent pas expliquer leurs expertises (Reconnaissance vocale)
+-
+Les modèles doivent être personnalisés (Médecine personnalisée)
+-
+Les modèles sont basés sur d’énormes quantités de données (Génomique)
+-
+On n’a pas besoin toujours d’apprentissage (Par exemple : développer une
+calculette)
+Machine Learning avec Python. Bassem Ben Hamed. Page 8
+Un exemple classique d'une tâche qui nécessite du Machine Learning : il est très
+difficile de dire ce qui fait un 2.
+Machine Learning avec Python. Bassem Ben Hamed. Page 9
+Apprentissage = Généralisation
+L'apprentissage désigne des changements dans le système qui sont adaptatifs
+dans le sens qu'ils permettent au système d'effectuer la tâche ou les tâches
+tirées de la même population de manière plus efficace. H. Simon
+La capacité d'effectuer une tâche dans une situation qui n'a jamais été
+rencontrée auparavant.
+Machine Learning avec Python. Bassem Ben Hamed. Page 10
+Quelques autres exemples de tâches qui sont résolues en
+utilisant un algorithme d'apprentissage
+Reconnaissance de modèles
+-
+Identités faciales ou expressions faciales
+*
+Manuscrits ou mots parlés
+*
+Images médicales
+*
+Génération de modèles
+-
+Génération d’images ou séquences d’émotions
+*
+Détection d’anomalies
+-
+Transactions inhabituelles par carte de crédit
+*
+Modèles inhabituels de lectures de capteurs dans une centrale nucléaire
+*
+Prédiction
+-
+* Cours des actions futurs ou taux de change actuels
+Machine Learning avec Python. Bassem Ben Hamed. Page 11
+Domaines d’applications
+Recherche sur le Web
+❖
+Finance
+❖
+E-commerce
+❖
+Exploration de l’espace
+❖
+Robotique
+❖
+Extraction d’information
+❖
+Réseaux sociaux
+❖
+Calcul biologique
+❖
+Logiciel de déboggage
+❖
+Jeux
+❖
+Etc.
+❖
+Machine Learning avec Python. Bassem Ben Hamed. Page 12
+Joueur de dames de Samuel
+Machine Learning : C’est un domaine d'études qui donne aux
+ordinateurs la capacité d'apprendre sans être explicitement programmé.
+Arthur Samuel (1959)
+Machine Learning avec Python. Bassem Ben Hamed. Page 13
+Améliorer la tâche T, par rapport à la métrique de
+performance P, sur la base de l'expérience E
+T : Jouer aux dames
+P : Pourcentage de matchs gagnés contre un adversaire arbitraire
+E : Jouer à des jeux d'entraînement contre lui-même
+T : Reconnaître des mots manuscrits
+P : Pourcentage de mots correctement classés
+E : Base de données d'images étiquetées par l'homme de mots manuscrits
+T : Classer les e-mails comme spam ou légitimes
+P : Pourcentage d'e-mails correctement classés
+E : Base de données d’e-mails, certains avec des étiquettes données
+T : Conduire sur des autoroutes à quatre voies à l'aide de capteurs de vision
+P : Distance moyenne parcourue avant une erreur jugée par l'homme
+E : Une séquence d'images et de commandes de direction enregistrées lors de
+l'observation d'un conducteur humain
+Machine Learning avec Python. Bassem Ben Hamed. Page 14
+Applications de pointe du Machine Learning
+Machine Learning avec Python. Bassem Ben Hamed. Page 15
+Voitures autonomes
+Le Nevada a légalisé la circulation des
+voitures autonomes sur les routes en
+juin 2011.
+En 2017, 29 États ont adopté une
+législation concernant les voitures
+autonomes.
+Machine Learning avec Python. Bassem Ben Hamed. Page 16
+Technologies des voitures autonomes
+Machine Learning avec Python. Bassem Ben Hamed. Page 17
+Deep Learning fait la une des actualités
+Machine Learning avec Python. Bassem Ben Hamed. Page 18
+Etiquetage de scène via Deep Learning
+Machine Learning avec Python. Bassem Ben Hamed. Page 19
+Machine Learning dans la reconnaissance automatique de
+la parole
+Un système de reconnaissance typique de la parole
+Machine Learning utilisé pour prédire les
+états du téléphone à partir du
+spectrogramme sonore.
+Deep Learning a des résultats de pointe.
+Machine Learning avec Python. Bassem Ben Hamed. Page 20
+Types d’apprentissage
+Machine Learning avec Python. Bassem Ben Hamed. Page 21
+Types d’apprentissage
+Apprentissage supervisé (Données d’entraînement + résultats
+-
+souhaités (labels))
+Apprentissage non supervisé (Données d’entraînement sans
+-
+résultats souhaités)
+Apprentissage semi supervisé (Données d’entraînement avec
+-
+quelques résultats souhaités)
+Apprentissage par renforcement (Récompenses d’une séquence
+-
+d’actions)
+Machine Learning avec Python. Bassem Ben Hamed. Page 22
+Apprentissage supervisé : Régression
+Etant donné 𝑥 , 𝑦 , … , 𝑥 , 𝑦
+❖ 1 1 𝑛 𝑛
+Concevoir une fonction 𝑓(𝑥) pour prédire 𝑦 étant donné 𝑥 (C’est un problème de Régression lorsque 𝑦 est
+❖
+réelle)
+𝑥 représente les années et 𝑦 représente l’étendue des glaces dans la mer Arctique au mois de septembre en
+❖
+2
+1000000𝑘𝑚
+Machine Learning avec Python. Bassem Ben Hamed. Page 23
+Apprentissage supervisé : Classification
+𝑥 , 𝑦 , … , 𝑥 , 𝑦
+Etant donné
+❖ 1 1 𝑛 𝑛
+Concevoir une fonction 𝑓(𝑥) pour prédire 𝑦 étant donné 𝑥 (C’est un problème de
+❖
+𝑦
+Classification lorsque est catégorique)
+Machine Learning avec Python. Bassem Ben Hamed. Page 24
+Apprentissage supervisé : Classification
+L’entrée 𝑥 peut être multi-dimensionnelle (Chaque dimension correspond à une
+caractéristique)
+Taille de la tumeur
+-
+Age du patient
+-
+Epaisseur de la cornée
+-
+Couleur
+-
+Distance au nerf optique
+-
+Etc.
+-
+La taille de la tumeur peut être la caractéristique la plus révélatrice, mais il est
+risqué de faire une biopsie de l’œil (Machine Learning peut aider à déterminer
+quand une caractéristique est nécessaire)
+Machine Learning avec Python. Bassem Ben Hamed. Page 25
+Apprentissage non supervisé
+Etant donné 𝑥 , … , 𝑥 (sans labels)
+❖ 1 𝑛
+Trouver une structure cachée derrière les 𝑥 (C’est un problème de Regroupement ou
+❖
+Clustering)
+Machine Learning avec Python. Bassem Ben Hamed. Page 26
+Apprentissage non supervisé
+Application génomique : Regrouper des individus par similarité génétique.
+❖
+Machine Learning avec Python. Bassem Ben Hamed. Page 27
+Apprentissage non supervisé
+Machine Learning avec Python. Bassem Ben Hamed. Page 28
+Apprentissage non supervisé
+Analyse en Composants Indépendantes (ACI) - séparer un signal combiné
+❖
+dans ses sources d’origine
+Machine Learning avec Python. Bassem Ben Hamed. Page 29
+Apprentissage par renforcement
+Etant donné une séquence d’états et d’actions avec récompenses
+-
+retardées, on veut afficher une stratégie. La stratégie est une
+cartographie des états, des actions qui indiquent quoi faire dans un état
+donné.
+Exemples :
+-
+Problème d’attribution de crédit.
+*
+Jouer un jeu.
+*
+Robot dans un labyrinthe.
+*
+Equilibrer un poteau sur votre main.
+*
+Machine Learning avec Python. Bassem Ben Hamed. Page 30
+Interface Agent-Environnement
+𝑡 = 0,1,2, … , 𝑘
+L’agent et l’environnement interagissent à des pas de temps discrets :
+𝑡 𝑠 ∈ 𝑆
+L’agent observe une action à l’état :
+-
+𝑡
+𝑡 𝑎 ∈ 𝐴 𝑠
+Produire une action à l’état :
+-
+𝑡 𝑡
+𝑟 ∈ ℛ
+Obtenir la récompense résultante :
+-
+𝑡+1
+𝑠
+Et passer à l’état suivant :
+- 𝑡+1
+Machine Learning avec Python. Bassem Ben Hamed. Page 31
+Apprentissage par renforcement
+https://www.youtube.com/watch?v=4cgWya-wjgY
+Machine Learning avec Python. Bassem Ben Hamed. Page 32
+Apprentissage par renforcement
+Hélicoptère autonome - apprendre à voler
+https://www.youtube.com/watch?v=3mvE_CeH9q0
+Machine Learning avec Python. Bassem Ben Hamed. Page 33
+Cadrer un problème d’apprentissage
+Machine Learning avec Python. Bassem Ben Hamed. Page 34
+Conception du système d’apprentissage
+Choisir l’ensemble d’entraînement
+-
+Choisir exactement ce qui doit être appris (la cible)
+-
+Choisir comment représenter la cible
+-
+Choisir l’algorithme d’apprentissage pour obtenir la cible à partir des données
+-
+d’entrée
+Machine Learning avec Python. Bassem Ben Hamed. Page 35
+Distributions d’entraînement et de test
+On suppose généralement que les ensembles d’entraînement et de
+-
+test sont indépendants et sont de la même distribution globale des
+données.
+Ca nécessite une classification collective si les ensembles ne sont
+-
+pas indépendants.
+Ca nécessite de l’apprentissage par transfert si l’ensemble de test
+-
+est différent.
+Machine Learning avec Python. Bassem Ben Hamed. Page 36
+Machine Learning en brag
+Plusieurs milliers d’algorithmes de Machine Learning.
+-
+Chaque algorithme possède trois composantes :
+-
+Représentation.
+*
+Optimisation.
+*
+Evaluation.
+*
+Machine Learning avec Python. Bassem Ben Hamed. Page 37
+Plusieurs fonctions de représentation
+Fonctions numériques
+-
+Régression linéaire
+*
+Réseaux de neurones
+*
+Machines à vecteurs de support
+*
+Fonctions symboliques
+-
+Arbres de décision
+*
+Règles logiques propositionnelles
+*
+Règles de premier ordre en logique de prédicats
+*
+Fonctions basées sur des instances
+-
+Plus proche voisins
+*
+Modèles probabilistes
+-
+Bayésien Naïf
+*
+Réseaux Bayésien
+*
+Modèles de Markov cachés (HMMs)
+*
+Contexte probabiliste de grammaire libre (PCFGs)
+*
+Réseaux de Markov
+*
+Machine Learning avec Python. Bassem Ben Hamed. Page 38
+Plusieurs algorithmes d’optimisation/recherche
+Descente de gradient
+-
+Perceptron
+*
+Rétropropagation
+*
+Programmation dynamique
+-
+Apprentissage HMM
+*
+Apprentissage PCFG
+*
+Diviser et conquérir
+-
+Arbres de décision
+*
+Apprentissage par règle
+*
+Calcul évolutif
+-
+Algorithme génétique
+*
+Programmation génétique
+*
+Evolution neuronale
+*
+Machine Learning avec Python. Bassem Ben Hamed. Page 39
+Evaluation
+Précision
+-
+Rappel
+-
+Erreur quadratique
+-
+Vraisemblance
+-
+Probabilité postérieur
+-
+Coût
+-
+Marge
+-
+Entropie
+-
+Divergence de Kullback-Leibler
+-
+Etc
+-
+Machine Learning avec Python. Bassem Ben Hamed. Page 40
+Machine Learning en pratique
+Comprendre le domaine, les connaissances antérieurs et les objectifs.
+-
+Intégration, sélection, nettoyage, prétraitement des données.
+-
+Choisir les modèles.
+-
+Interpréter les résultats.
+-
+Consolider et déployer les connaissances découvertes.
+-
+Retour à la première étape.
+-
+Machine Learning avec Python. Bassem Ben Hamed. Page 41
+Leçons apprises sur l’apprentissage
+L’apprentissage peut être considéré comme l’utilisation d’une expérience
+-
+directe pour approximer une fonction cible choisie.
+L’approximation des fonctions peut être considérée comme une recherche
+-
+dans un espace des hypothèses (représentations des fonctions) pour trouver
+celle qui correspond mieux à un ensemble de données d’entraînement.
+Différents méthodes d’apprentissage nécessitent différents espaces
+-
+d’hypothèses (langages de représentations) et / ou utilisent différents
+techniques de recherche.
+Machine Learning avec Python. Bassem Ben Hamed. Page 42
+Ce qu’on va découvrir dans ce cours
+Apprentissage supervisé
+-
+Régression linéaire
+*
+Regression logistique
+*
+Arbre de décision
+*
+Machine à vecteurs de support & méthodes à noyaux
+*
+Apprentissage non supervisé
+-
+Regroupement
+*
+Réduction de dimensionalité
+*
+Evaluation
+-
+Applications
+-
+Machine Learning avec Python. Bassem Ben Hamed. Page 43

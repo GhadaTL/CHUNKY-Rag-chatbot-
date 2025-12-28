@@ -1,0 +1,1 @@
+by clearing denominators, (6.4.6) may be rewritten in terms of counts as follows, (cid 88) d,n (cid 0) n x ij y   x i  y j (cid 1)2   n+n (cid 88) d,n (cid 0)  x ij y(cid 1)2 n x y  x y i,j 1 i j i,j 1 i j (cid 88) d,n (observed)2   n+n .

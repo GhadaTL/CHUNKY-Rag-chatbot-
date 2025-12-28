@@ -1,0 +1,1 @@
+machinelearning def incoming(x,w,j)  return sum(  outgoing(x,w,i) w i  j  if w i  j     none else 0 for (cid 44)  i in range(d)  ) def outgoing(x,w,j)  if x j     none  return x j  else  return activate j (incoming(x,w,j)) we assume the nodes are ordered so that the initial portion of x equals x , in m   len(x in) x  m    x in here is the third version of forward propagation.

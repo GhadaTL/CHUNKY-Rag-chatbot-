@@ -1,0 +1,1 @@
+then there are many other 1 2 n choices of spanning vectors for s. for example, v +v , v , v , ..., v also 1 2 2 3 n spans s. if s cannot be spanned by fewer than n vectors, then we say v , v , ..., 1 2 v . is a basis for s, and we call n is the dimension of s. n 126 chapter2.

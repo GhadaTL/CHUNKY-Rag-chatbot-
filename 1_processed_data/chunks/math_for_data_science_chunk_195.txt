@@ -1,0 +1,1 @@
+since g (0) depends on the point x and on the direction v, this rate of change is the directional derivative of f(x) at x in the direction v. more explicitly, the directional derivative of f(x) at x in the direction v is (cid 12) d(cid 12) d v f(x)  dt (cid 12) (cid 12) f(x+tv).

@@ -1,0 +1,438 @@
+M´ethodes `a noyau
+Bassem Ben Hamed
+EcoleNationaled’ElectroniqueetdesT´el´ecommunicationsdeSfax
+Auditoire : 2 IDSD
+A.U. 2025/2026
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 1/32
+Table des mati`eres
+1 Introduction
+2 Noyaux sym´etriques d´efinis positifs
+3 Algorithmes bas´es sur les noyaux
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 2/32
+Table des mati`eres
+1 Introduction
+2 Noyaux sym´etriques d´efinis positifs
+3 Algorithmes bas´es sur les noyaux
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 3/32
+M´ethodes `a noyau en apprentissage automatique
+Les m´ethodes `a noyau ´etendent des algorithmes comme les SVMs
+pour d´efinir des fronti`eres de d´ecision non lin´eaires.
+Elles reposent sur des noyaux d´efinis positifs, qui induisent un produit
+scalaire dans un espace de Hilbert.
+La substitution du produit scalaire par un noyau positif permet une
+s´eparation lin´eaire dans un espace de dimension sup´erieure.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 4/32
+D´efinitions et extensions des noyaux
+D´efinition et propri´et´es des noyaux sym´etriques d´efinis positifs.
+Extension des SVMs et garanties d’apprentissage bas´ees sur la marge.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 5/32
+Classification lin´eaire et limitations
+Les SVMs permettent une s´eparation lin´eaire efficace et
+th´eoriquement justifi´ee.
+Dans certains cas, une s´eparation lin´eaire n’est pas possible dans
+l’espace d’entr´ee X.
+Exemple ou` une s´eparation lin´eaire est impossible (a) et ou` une s´eparation non lin´eaire
+est n´ecessaire (b).
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 6/32
+Projection dans un espace de Hilbert
+Une solution consiste `a appliquer une transformation non lin´eaire
+Φ : X → H.
+L’espace H est de dimension plus ´elev´ee, ou` une s´eparation lin´eaire
+devient possible.
+Illustration de la transformation dans un espace de Hilbert ou` la s´eparation devient
+lin´eaire.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 7/32
+Probl`eme de la haute dimension et solution par noyaux
+Probl`eme :
+L’espace H peut ˆetre tr`es grand en pratique (ex. : classification de
+documents contenant 100K mots avec trigrams → 1015 dimensions).
+Le calcul des produits scalaires dans cet espace est couˆteux.
+Pourquoi cela fonctionne-t-il encore?
+Les bornes de g´en´eralisation montrent que la performance des SVMs
+ne d´epend pas de la dimension de H, mais du marge ρ et du nombre
+d’exemples m.
+Un bon ρ permet de bien g´en´eraliser mˆeme en haute dimension.
+Solution :
+Utiliser les m´ethodes `a noyau, qui permettent de contourner le
+calcul explicite dans l’espace de grande dimension.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 8/32
+D´efinition des noyaux
+Definition
+Une fonction K : X ×X → R est appel´ee un noyau sur X s’il existe une
+fonction Φ : X → H vers un espace de Hilbert H tel que :
+K(x,x′) = ⟨Φ(x),Φ(x′)⟩, ∀x,x′ ∈ X (1)
+Interpr´etation
+K(x,x′) repr´esente un produit scalaire dans un espace de
+caract´eristiques H.
+Comme un produit scalaire mesure la similarit´e entre deux vecteurs,
+K(x,x′) est souvent vu comme une mesure de similarit´e dans
+l’espace d’entr´ee X.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 9/32
+Avantages des noyaux
+1. Efficacit´e
+Le calcul de K(x,x′) est souvent beaucoup plus rapide que celui de
+Φ(x) et du produit scalaire dans H.
+Exemples courants :
+K(x,x′) = O(N), ⟨Φ(x),Φ(x′)⟩ = O(dim(H))
+avec dim(H) ≫ N, voire ∞ dans certains cas.
+2. Flexibilit´e
+Pas besoin de d´efinir ou de calculer explicitement Φ.
+Il suffit que K v´erifie la condition de Mercer (voir Th´eor`eme suivant)
+pour garantir l’existence de Φ.
+Permet une grande libert´e dans le choix des noyaux adapt´es aux
+donn´ees.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 10/32
+Condition de Mercer
+Theorem
+Soit X ⊂ RN un ensemble compact et K : X ×X → R une fonction
+continue et sym´etrique. Alors, K admet un d´eveloppement uniform´ement
+convergent sous la forme :
+∞
+(cid:88)
+K(x,x′) = a ϕ (x)ϕ (x′)
+n n n
+n=0
+avec a > 0 si et seulement si, pour toute fonction c ∈ L2(X), la condition
+n
+suivante est satisfaite :
+(cid:90) (cid:90)
+c(x)c(x′)K(x,x′)dxdx′ ≥ 0.
+X X
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 11/32
+Condition de Mercer et convexit´e
+Cette condition est importante pour garantir la convexit´e du probl`eme
+d’optimisation pour des algorithmes tels que les SVM, assurant ainsi
+la convergence vers un minimum global. Une condition ´equivalente `a
+celle de Mercer sous les hypoth`eses du th´eor`eme est que le noyau K
+soit positif d´efini sym´etrique (PDS).
+Cette propri´et´e est en fait plus g´en´erale, car elle ne n´ecessite aucune
+hypoth`ese sur X.
+Dans la section suivante, on donne la d´efinition de cette propri´et´e,
+pr´esentons plusieurs exemples courants de noyaux PDS, puis on
+montre que les noyaux PDS induisent un produit scalaire dans un
+espace de Hilbert et on prouve plusieurs propri´et´es de clˆoture
+g´en´erales pour les noyaux PDS.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 12/32
+Table des mati`eres
+1 Introduction
+2 Noyaux sym´etriques d´efinis positifs
+3 Algorithmes bas´es sur les noyaux
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 13/32
+Noyaux sym´etriques d´efinis positifs
+Definition
+Un noyau K : X ×X → R est dit sym´etrique d´efini positif (PDS) si, pour
+tout ensemble {x ,...,x } ⊂ X, la matrice K = [K(x ,x )] ∈ Rm×m est
+1 m i j ij
+semi-d´efinie positive sym´etrique (SPSD).
+K est SPSD si elle est sym´etrique et que l’une des deux conditions
+´equivalentes suivantes est v´erifi´ee :
+Les valeurs propres de K sont non n´egatives;
+Pour tout vecteur colonne c = (c ,...,c )⊤ ∈ Rm×1, on a
+1 m
+m
+(cid:88)
+c⊤Kc = c c K(x ,x ) ≥ 0. (2)
+i j i j
+i,j=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 14/32
+Matrice de noyau (Gram matrix)
+Pour un ´echantillon S = (x ,...,x ), K = [K(x ,x )] ∈ Rm×m est
+1 m i j ij
+appel´e la matrice de noyau ou la matrice de Gram associ´ee `a K et `a
+l’´echantillon S.
+Terminologie : la matrice de noyau associ´ee `a un noyau d´efini positif
+est semi-d´efinie positive. C’est la terminologie math´ematique correcte.
+Cependant, il convient de noter que dans le contexte de
+l’apprentissage automatique, certains auteurs ont choisi d’utiliser `a la
+place le terme ”noyau d´efini positif” pour d´esigner une matrice de
+noyau d´efinie positive ou ont utilis´e de nouveaux termes comme
+”noyau semi-d´efini positif”.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 15/32
+Exemple : Noyaux polynomiaux
+Pour toute constante c > 0, un noyau polynomial de degr´e d ∈ N est
+d´efini sur RN par :
+K(x,x′) = (x ·x′+c)d. (3)
+Par exemple, un noyau polynomial de degr´e 2 (d = 2) correspond au
+produit scalaire suivant :
+∀x,x′ ∈ RN, K(x,x′) = (x ·x′+c)2.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 16/32
+Noyau polynomial de degr´e 2
+Pour un espace d’entr´ee de dimension N = 2, un noyau polynomial de
+degr´e 2 (d = 2) correspond au produit scalaire suivant dans un espace de
+dimension 6 :
+ x2   x′2 
+1 1
+x2 x′2
+ √ 2   √ 2 
+∀ x,x′ ∈ R2, K(x,x′) = (x 1 x 1 ′ +x 2 x 2 ′ +c)2 =      √ √ 2 2 x c 1 x x 1 2      ·      √ √ 2 2 x c 1 ′ x x 1 ′ 2 ′      .
+ 2cx   2cx′ 
+2 2
+c c
+(4)
+Ainsi, les caract´eristiques associ´ees `a un noyau polynomial de degr´e 2 sont
+les caract´eristiques originales (x ,x ), ainsi que les produits de ces
+1 2
+caract´eristiques et la constante.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 17/32
+Illustration de la s´eparation avec un noyau polynomial
+Soit un ensemble de donn´ees simple en deux dimensions qui n’est pas
+lin´eairement s´eparable. Ce probl`eme est connu sous le nom de probl`eme
+XOR.
+La projection de ces points dans l’espace bi-dimensionnel d´efini par les troisi`eme et
+quatri`eme coordonn´ees, illustre comment les donn´ees deviennent s´eparables dans un
+espace de dimension plus´elev´ee grˆace`a l’utilisation du noyau polynomial.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 18/32
+Exemple : Noyaux gaussiens
+Pour toute constante σ > 0, un noyau gaussien ou fonction de base radiale
+(RBF) est d´efini sur RN par :
+(cid:18) ∥x′−x∥2(cid:19)
+∀ x,x′ ∈ RN,K(x,x′) = exp − . (5)
+2σ2
+Les noyaux gaussiens sont parmi les noyaux les plus fr´equemment
+utilis´es dans les applications.
+En utilisant le d´eveloppement en s´erie de l’exponentielle, on peut
+r´e´ecrire l’expression de K comme suit :
+(cid:88) ∞ (x ·x′)n
+∀ x,x′ ∈ R2,K(x,x′) = .
+n!σ2n
+n=0
+Cela montre que les noyaux gaussiens sont des combinaisons lin´eaires
+positives de noyaux polynomiaux de tous les degr´es n ≥ 0.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 19/32
+Exemple : Noyaux sigmo¨ıdes
+Pour toute constante r´eelle a,b ≥ 0, un noyau sigmo¨ıde est d´efini sur RN
+par :
+∀ x,x′ ∈ RN,K(x,x′) = tanh (cid:0) a(x ·x′)+b (cid:1) . (6)
+L’utilisation des noyaux sigmo¨ıdes avec les SVMs conduit `a un
+algorithme ´etroitement li´e aux algorithmes d’apprentissage bas´es sur
+des r´eseaux neuronaux simples, qui sont ´egalement souvent d´efinis via
+une fonction sigmo¨ıde.
+Lorsque a < 0 ou b < 0, le noyau n’est pas PDS et le r´eseau neuronal
+correspondant ne b´en´eficie pas des garanties de convergence de
+l’optimisation convexe.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 20/32
+Espace de Hilbert `a noyaux reproduisants
+Une propri´et´e cruciale des noyaux PDS, consiste `a induir un produit
+scalaire dans un espace de Hilbert. La d´emonstration fait appel au lemme
+suivant.
+Lemma (In´egalit´e de Cauchy-Schwarz pour les noyaux PDS)
+Soit K un noyau PDS. Alors, pour tout x,x′ ∈ X,
+K(x,x′)2 ≤ K(x,x)K(x′,x′). (7)
+D´emonstration : Consid´erons la matrice
+(cid:20) K(x,x) K(x,x′) (cid:21)
+K = .
+K(x′,x) K(x′,x′)
+Puisque K est PDS, la matrice K est semi-d´efinie positive, ce qui implique
+que son d´eterminant est non-n´egatif :
+det(K) = K(x,x)K(x′,x′)−K(x,x′)2 ≥ 0. □
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 21/32
+Espace de Hilbert reproduisant les noyaux (RKHS)
+Theorem
+Soit K : X ×X → R un noyau PDS. Alors, il existe un espace de Hilbert
+H (voir d´efinition A.2) et une application Φ de X vers H telle que :
+∀x,x′ ∈ X, K(x,x′) = ⟨Φ(x),Φ(x′)⟩. (8)
+De plus, H poss`ede la propri´et´e suivante, connue sous le nom de propri´et´e
+reproduisante :
+∀h ∈ H,∀x ∈ X, h(x) = ⟨h,K(x,·)⟩. (9)
+H est appel´e un espace de Hilbert reproduisant les noyaux (RKHS) associ´e
+`a K.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 22/32
+D´emonstration du Th´eor`eme RKHS (1)
+Definition
+Pour tout x ∈ X, on d´efinit Φ(x) comme une fonction de X vers RX par :
+∀x′ ∈ X, Φ(x)(x′) = K(x,x′)
+avec K une fonction noyau d´efinie positive.
+Definition
+L’espace H est d´efini comme l’ensemble des combinaisons lin´eaires finies
+0
+des fonctions Φ(x) :
+(cid:40) (cid:41)
+(cid:88)
+H = a Φ(x ) : a ∈ R,x ∈ X,|I| < ∞ .
+0 i i i i
+i∈I
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 23/32
+D´emonstration du Th´eor`eme RKHS (2)
+Pour f,g ∈ H , ou` :
+0
+(cid:88) (cid:88)
+f = a Φ(x ), g = b Φ(x′),
+i i j j
+i∈I j∈J
+le produit scalaire ⟨f,g⟩ est d´efini par :
+(cid:88)(cid:88)
+⟨f,g⟩ = a b K(x ,x′).
+i j i j
+i∈I j∈J
+Sym´etrie : Par d´efinition, ⟨f,g⟩ = ⟨g,f⟩.
+Bilinearit´e : ⟨·,·⟩ est bilin´eaire par construction.
+Positivit´e : Si K est d´efini positif, alors ⟨f,f⟩ ≥ 0 avec ´egalit´e
+uniquement si f = 0.
+Interpr´etation : L’espace H est un espace pr´e-Hilbertien qui constitue le
+0
+noyau de la construction des espaces de Hilbert `a noyau reproduisant
+(RKHS).
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 24/32
+D´emonstration du Th´eor`eme RKHS (3)
+En utilisant la bilin´earit´e de ⟨·,·⟩, on a pour tout f ,...,f et
+1 m
+c ,...,c ∈ R :
+1 m
+m m
+(cid:88)(cid:88)
+c c ⟨f ,f ⟩ ≥ 0.
+i j i j
+i=1 j=1
+Ainsi, ⟨·,·⟩ est un noyau d´efini positif (PDS) sur H .
+0
+Ce qui implique, pour tout f ∈ H et x ∈ X (Cauchy-Schwarz) :
+0
+⟨f,Φ(x)⟩2 ≤ ⟨f,f⟩⟨Φ(x),Φ(x)⟩.
+De plus, on observe la propri´et´e de reproduction du produit scalaire :
+(cid:88)
+∀x ∈ X, f(x) = a K(x ,x) = ⟨f,Φ(x)⟩.
+i i
+i∈I
+Ainsi, le noyau K permet de r´ecup´erer les valeurs de f `a partir du produit
+scalaire avec Φ(x). CQFD □
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 25/32
+Espace de Hilbert reproduisant les noyaux (RKHS)
+L’espace de Hilbert H d´efini dans la d´emonstration du th´eor`eme pour
+un noyau PDS K est appel´e l’espace de Hilbert reproduisant les
+noyaux (RKHS) associ´e `a K.
+Un espace de Hilbert H tel qu’il existe Φ : X → H avec
+K(x,x′) = ⟨Φ(x),Φ(x′)⟩ pour tous x,x′ ∈ X est appel´e un espace de
+caract´eristiques associ´e `a K, et Φ est appel´e un mappage de
+caract´eristiques.
+La norme induite par le produit scalaire dans l’espace de
+caract´eristiques H est not´ee ∥·∥ , avec ∥w∥ = ⟨w,w⟩ pour tout
+H H
+w ∈ H.
+Les espaces de caract´eristiques associ´es `a K ne sont g´en´eralement pas
+uniques et peuvent avoir des dimensions diff´erentes. En pratique,
+lorsque l’on fait r´ef´erence `a la dimension de l’espace de
+caract´eristiques associ´e `a K, cela d´esigne soit la dimension de l’espace
+de caract´eristiques bas´e sur un mappage explicite, soit celle du RKHS
+associ´e `a K.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 26/32
+Roˆle des noyaux PDS dans l’apprentissage
+Le Th´eor`eme pr´ec´edent implique que les noyaux PDS peuvent ˆetre
+utilis´es pour d´efinir implicitement un espace de caract´eristiques ou des
+vecteurs de caract´eristiques.
+Ainsi, dans le contexte de l’apprentissage avec des noyaux PDS et
+pour un espace d’entr´ee fixe, le probl`eme de recherche de
+caract´eristiques utiles est remplac´e par celui de la recherche de
+noyaux PDS utiles.
+Le choix appropri´e d’un noyau PDS pour une tˆache sera donc crucial
+dans la pratique.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 27/32
+Table des mati`eres
+1 Introduction
+2 Noyaux sym´etriques d´efinis positifs
+3 Algorithmes bas´es sur les noyaux
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 28/32
+Extension des SVMs avec noyaux PDS
+On a not´e que le probl`eme dual d’optimisation des SVMs et la solution
+obtenue ne d´ependent pas directement des vecteurs d’entr´ee, mais
+uniquement des produits scalaires.
+Un noyau PDS d´efinit implicitement un produit scalaire.
+On peut donc g´en´eraliser les SVMs en rempla¸cant chaque produit
+scalaire x ·x′ par K(x,x′).
+Cela m`ene `a la formulation g´en´erale du probl`eme d’optimisation des SVMs
+avec noyaux PDS :
+m m
+(cid:88) 1 (cid:88)
+max α − α α y y K(x ,x ) (10)
+i i j i j i j
+α 2
+i=1 i,j=1
+sous contraintes :
+m
+(cid:88)
+0 ≤ α ≤ C, α y = 0, i ∈ [m].
+i i i
+i=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 29/32
+Solution du SVM avec noyaux PDS
+L’hypoth`ese h r´esultante est donn´ee par :
+(cid:32) m (cid:33)
+(cid:88)
+h(x) = sgn α y K(x ,x)+b . (11)
+i i i
+i=1
+Avec :
+m
+(cid:88)
+b = y − α y K(x ,x ), pour tout x tel que 0 < α < C.
+i j j j i i i
+j=1
+Conclusion :
+L’utilisation des noyaux permet d’´etendre les SVMs `a des espaces de
+grande ou infinie dimension sans calculer explicitement les
+transformations des donn´ees.
+Le choix du noyau est crucial pour la performance du mod`ele.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 30/32
+Formulation vectorielle du probl`eme d’optimisation
+En utilisant la matrice de noyau K associ´ee au noyau K pour l’´echantillon
+d’apprentissage (x ,...,x ), nous pouvons r´e´ecrire le probl`eme
+1 m
+d’optimisation sous forme vectorielle :
+1
+max 1⊤α−(α◦y)⊤K(α◦y) (12)
+α 2
+sous contraintes :
+0 ≤ α ≤ C, α⊤y = 0.
+Remarque :
+α◦y est le produit d’Hadamard (produit ´el´ement par ´el´ement) des
+vecteurs α et y.
+La solution en notation vectorielle est la mˆeme que pr´ec´edemment,
+avec :
+b = y −(α◦y)⊤Ke , pour tout x tel que 0 < α < C.
+i i i i
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 31/32
+Extension des SVMs avec noyaux PDS
+SVMs avec noyaux PDS : une g´en´eralisation cl´e
+L’utilisation des noyaux PDS permet une extension naturelle des
+SVMs.
+L’extension est cruciale car elle permet une projection implicite non
+lin´eaire des points d’entr´ee dans un espace de grande dimension ou`
+une s´eparation `a large marge est recherch´ee.
+Extensions aux autres algorithmes
+La mˆeme approche peut ˆetre appliqu´ee `a d’autres domaines :
+R´egression
+Classement (ranking)
+R´eduction de dimension
+Clustering
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) M´ethodes`anoyau 32/32

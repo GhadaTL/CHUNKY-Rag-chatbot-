@@ -1,0 +1,1 @@
+inmoredetail,supposeais4 6.thenwehaveanorthonormalbasisv , 1 v , v , v , v , v of r6, and an orthonormal basis u , u , u , u satisfying 2 3 4 5 6 1 2 3 4 (3.4.3) with r  4. if we set       0 0 0 00 1      0   0 0 00  s    2  ,      0 0   3 0 00      0 0 0   00 4 then u is 4 4 and v is 6 6, and we can verify directly that a usv.

@@ -1,0 +1,1 @@
+page 9 intuition pour la fonction objective fonction co t pour une seule instance     1 si        0   si la pr diction est correcte   ( )   0,        +  lorsque     mauvaise pr diction entra ne des   sanctions importantes, dans le cas o  la   ( )   0     1 pr diction est , mais   machine learning avec python. bassem ben hamed.

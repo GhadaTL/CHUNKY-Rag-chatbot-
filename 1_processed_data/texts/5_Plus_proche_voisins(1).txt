@@ -1,0 +1,63 @@
+Année Universitaire 2025-2026
+Auditoire : 2 IDSD
+Cours : Machine Learning
+𝜅-plus proches
+voisins
+Bassem Ben Hamed
+Prof. des Univ. à l’ENET’Com
+Département Math. & BI
+Cours Machine Learning. Bassem Ben Hamed. Page 1
+𝜅 = 1
+Le plus proche voisin ( )
+L’un des algorithmes de classification les plus simples de Machine Learning.
+Idée : Etiquetée une nouvelle observation comme l’étiquette de l’observation la plus
+proche .
+Cours Machine Learning. Bassem Ben Hamed. Page 2
+𝜅 = 1
+Le plus proche voisin ( ) (suite)
+C’est un type d’apprentissage basé sur des instances, connu aussi sous le nom
+d’apprentissage basé sur la mémoire.
+Idée : Donner une répartition de l’espace des instances.
+Cours Machine Learning. Bassem Ben Hamed. Page 3
+Distances
+Différentes métriques qui peuvent changer la surface de décision.
+Distance Euclidienne :
+𝐷𝑖𝑠𝑡(𝑎, 𝑏) = 𝑎 − 𝑏 2 + 𝑎 − 𝑏 2.
+Dimension 2 :
+-
+1 1 2 2
+𝑛
+𝐷𝑖𝑠𝑡(𝑎, 𝑏) = ∑ 𝑎 − 𝑏 2.
+Muti-dimension :
+-
+𝑖 𝑖
+𝑖=1
+Cours Machine Learning. Bassem Ben Hamed. Page 4
+Aspects de l’apprentissage basé sur des
+instances
+1. Une distance.
+2. Combien de voisins à proximité à regarder ?
+3. Une fonction de pondération (facultatif).
+4. Comment s’adapter aux points locaux ?
+Cours Machine Learning. Bassem Ben Hamed. Page 5
+𝜅 = 1
+Aspects pour le plus proche voisin ( )
+1. Une distance.
+Euclidienne.
+2. Combien de voisins à proximité à regarder ?
+Un voisin.
+3. Une fonction de pondération (facultatif).
+Inutilisée.
+4. Comment s’adapter aux points locaux ?
+Il suffit de prévoir la même sortie que le voisin le plus proche.
+Cours Machine Learning. Bassem Ben Hamed. Page 6
+Les 𝜅 plus proches voisins
+Généralise 1-NN pour atténuer le bruit dans les étiquettes.
+-
+Un nouveau point reçoit maintenant l'étiquette la plus fréquente de ses
+-
+𝜅
+voisins les plus proches.
+Cours Machine Learning. Bassem Ben Hamed. Page 7
+Les 𝜅 plus proches voisins ( 𝜅 = 9 )
+Cours Machine Learning. Bassem Ben Hamed. Page 8

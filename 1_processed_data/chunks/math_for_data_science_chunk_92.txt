@@ -1,0 +1,1 @@
+the projection matrix onto the column space of a is     6 420 2       4 321 0       p  aa+   1     2 222 2    . 10          0 123 4        2024 6 in the same way, one can show projection onto row space the projection matrix onto the row space of a is p  a+a.

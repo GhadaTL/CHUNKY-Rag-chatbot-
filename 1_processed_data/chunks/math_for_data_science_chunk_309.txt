@@ -1,0 +1,1 @@
+statistics for d in  3,4,7   t   arange(-3,3,.01) plot(t,t(d).pdf(t),label  d    +str(d)) plot(t,z.pdf(t), -- ,label r d     infty  ) grid() legend() show() using calculus, one can derive relation between z, u, and t suppose z and u are independent, where z is standard normal, and u is chi-squared with d degrees of freedom.

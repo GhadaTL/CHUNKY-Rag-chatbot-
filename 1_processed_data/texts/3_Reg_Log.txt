@@ -1,0 +1,228 @@
+Année Universitaire 2025-2026
+Auditoire : 2 IDSD
+Cours : Machine Learning
+Régression
+Logistique
+Bassem Ben Hamed
+Prof. des Univ. à l’ENET’Com
+Département Math. & ID
+Machine Learning avec Python. Bassem Ben Hamed. Page 1
+Classification basée sur la probabilité
+Au lieu de prédire simplement la classe, donnez la probabilité que l’instance
+-
+𝑝 𝑦 ∣ 𝑥
+soit dans cette classe, c’est-à-dire apprendre .
+Les classifieurs ne sont intéressés dans ce cas que par la production d’un
+-
+modèle discriminant.
+Notons que :
+-
+0 ≤ 𝑝 𝑒𝑣𝑒𝑛𝑡 ≤ 1 𝑝 𝑒𝑣𝑒𝑛𝑡 +
+.
+𝑝 ¬𝑒𝑣𝑒𝑛𝑡 = 1
+.
+Machine Learning avec Python. Bassem Ben Hamed. Page 2
+Régression logistique
+Adopter une approche probabiliste de l’apprentissage des fonctions
+-
+discriminantes (les classifieurs).
+ℎ (𝑥) 𝑝 𝑦 = 1 ∣ 𝑥; 𝜃 0 ≤ ℎ (𝑥) ≤ 1
+- devrait donner . On veut que (on ne
+𝜃 𝜃
+peut pas utiliser la régression linéaire avec seuil).
+Modèle de régression logistique :
+-
+Machine Learning avec Python. Bassem Ben Hamed. Page 3
+Interprétation des hypothèses de sortie
+ℎ (𝑥) 𝑝 𝑦 = 1 ∣ 𝑥; 𝜃
+estime .
+𝜃
+Exemple : Diagnostic de cancer à partir de la taille de la tumeur.
+70% de probabilité que la tumeur soit maligne.
+𝑝 𝑦 = 0 ∣ 𝑥; 𝜃 + 𝑝 𝑦 = 1 ∣ 𝑥; 𝜃 = 1.
+Notons que :
+𝑝 𝑦 = 0 ∣ 𝑥; 𝜃 = 1 − 𝑝 𝑦 = 1 ∣ 𝑥; 𝜃 .
+Ce qui implique que,
+Machine Learning avec Python. Bassem Ben Hamed. Page 4
+Autre interprétation
+D’une façon équivalente, on peut supposer que
+𝑝
+𝑦 = 1 𝑝 =
+Notons que la faveur pour avoir l’évènement est la quantité , où
+1−𝑝
+𝑝 𝑦 = 1 ∣ 𝑥; 𝜃
+.
+Autrement, la régression logistique suppose que le logarithme de la faveur est
+une fonction linéaire en 𝑥.
+Machine Learning avec Python. Bassem Ben Hamed. Page 5
+Régression logistique
+Supposons qu’on a le seuil suivant :
+𝑦 = 1 ℎ (𝑥) ≥ 0.5
+Prédire si
+-
+𝜃
+𝑦 = 0 ℎ (𝑥) < 0.5
+Prédire si
+-
+𝜃
+Machine Learning avec Python. Bassem Ben Hamed. Page 6
+Limite de décision non linéaire
+On peut utiliser les fonctions polynomiales de base comme pour la régression
+linéaire
+Machine Learning avec Python. Bassem Ben Hamed. Page 7
+Régression logistique
+Machine Learning avec Python. Bassem Ben Hamed. Page 8
+Fonction objective de la régression logistique
+On peut simplement utiliser la fonction erreur quadratique comme dans le cas
+de la régression linéaire
+En utilisant le modèle de régression logistique
+1
+ℎ (𝑥) =
+𝜃 ⊤
+−𝜃 𝑥
+1+𝑒
+le résultat de l’optimisation est non convexe.
+Machine Learning avec Python. Bassem Ben Hamed. Page 9
+Intuition pour la fonction objective
+Fonction coût pour une seule instance
+𝑦 = 1
+Si
+𝐶𝑜𝑠𝑡 = 0
+* si la prédiction est correcte
+ℎ (𝑥) → 0, 𝐶𝑜𝑠𝑡 → +∞
+Lorsque
+*
+𝜃
+Mauvaise prédiction entraîne des
+*
+sanctions importantes, dans le cas où la
+ℎ (𝑥) = 0 𝑦 = 1
+prédiction est , mais
+𝜃
+Machine Learning avec Python. Bassem Ben Hamed. Page 10
+Intuition pour la fonction objective
+Fonction coût pour une seule instance
+𝑦 = 0
+Si
+𝐶𝑜𝑠𝑡 = 0
+* si la prédiction est correcte
+1 − ℎ (𝑥) → 0, 𝐶𝑜𝑠𝑡 → +∞
+Lorsque
+*
+𝜃
+Mauvaise prédiction entraîne des
+*
+sanctions importantes, dans le cas où la
+ℎ (𝑥) = 1 𝑦 = 0
+prédiction est , mais
+𝜃
+Machine Learning avec Python. Bassem Ben Hamed. Page 11
+Intuition pour la fonction objective
+Fonction coût pour une seule instance
+On peut ré-écrire la fonction objective comme suit
+Pour simplifier la fonction coût, on utilise l’expression suivante
+Comparaison avec la régression linéaire
+Machine Learning avec Python. Bassem Ben Hamed. Page 12
+Régularisation de la régression logistique
+On peut régulariser la régression logistique exactement comme avant
+Machine Learning avec Python. Bassem Ben Hamed. Page 13
+Descente de gradient pour la régression logistique
+On veut
+Machine Learning avec Python. Bassem Ben Hamed. Page 14
+Descente de gradient pour la régression logistique
+Cela semble identique à la régression linéaire !!!
+1
+On ignore la constante .
+-
+𝑛
+Cependant, la forme du modèle est très différente
+-
+1
+ℎ (𝑥) = .
+𝜃
+⊤
+1 + 𝑒−𝜃 𝑥
+Machine Learning avec Python. Bassem Ben Hamed. Page 15
+Descente de gradient
+stochastique
+Machine Learning avec Python. Bassem Ben Hamed. Page 16
+Apprentissage avec données numérotées
+Fonction objective de la régression logistique
+Ajustement par descente de gradient
+𝑛
+Quelle est la complexité de calcul en termes de ?
+Machine Learning avec Python. Bassem Ben Hamed. Page 17
+Descente de gradient
+Descente de gradient par batch
+Descente de gradient stochastique
+Machine Learning avec Python. Bassem Ben Hamed. Page 18
+Batch vs Stochastique
+𝛼
+Le taux d'apprentissage est généralement maintenu constant.
+-
+𝛼 𝜃
+On peut diminuer lentement au fil du temps pour forcer à converger
+-
+Machine Learning avec Python. Bassem Ben Hamed. Page 19
+AdaGrad
+Machine Learning avec Python. Bassem Ben Hamed. Page 20
+Nouveaux algorithmes de gradient stochastique
+Jusqu'à présent, on a considéré
+-
+𝛼
+Un taux d’apprentissage constant .
+*
+𝛼
+Un taux d'apprentissage dépendant du temps via une formule prédéfinie.
+*
+𝑡
+AdaGrad ajuste le taux d’apprentissage en se basant sur les informations
+-
+antérieures.
+Les variables fréquentes dans les gradients obtiennent de faibles taux
+*
+d'apprentissage et les variables peu fréquentes obtiennent des taux plus élevés.
+Idée clé : "Apprendre lentement" à partir des variables fréquentes mais "faire
+*
+attention" aux variables rares mais informatives.
+Définir un taux d’apprentissage par variable comme suit
+-
+𝐺
+* est la somme des carrés des gradients de la variable j à l’instant t
+𝑡,𝑗
+Machine Learning avec Python. Bassem Ben Hamed. Page 21
+Nouveaux algorithmes de gradient stochastique
+AdaGrad change la mise à jour de l’algorithme de descente de gradient
+stochastique
+Convergence plus rapide
+Machine Learning avec Python. Bassem Ben Hamed. Page 22
+Classification multi-classes
+Machine Learning avec Python. Bassem Ben Hamed. Page 23
+Classification multi-classes
+Diagnostic de la maladie : sain, grippe, pneumonie, etc.
+Classification d’objets : Ecran, bureau, chaise, etc.
+Machine Learning avec Python. Bassem Ben Hamed. Page 24
+Régression logistique multi-classes
+0,1
+Pour 2 classes
+1, … , 𝐶
+Pour C classes
+dite fonction softmax
+Machine Learning avec Python. Bassem Ben Hamed. Page 25
+Régression logistique multi-classes
+Divisé en un vs reste
+𝑖
+Entraîner le classifieur régression logistique pour chaque classe pour prédire la
+𝑦 = 𝑖
+probabilité que avec
+Machine Learning avec Python. Bassem Ben Hamed. Page 26
+Implémentation de la régression logistique multi-classes
+𝑐
+On utilise comme un modèle pour la classe
+On effectue une mise à jour simultanée par la méthode du descente du
+gradient pour tous les paramètres de tous les modèles (même dérivé qu'avant,
+ℎ (𝑥)
+juste avec
+𝑐
+Prédire l'étiquette de classe comme l'étiquette la plus probable
+Machine Learning avec Python. Bassem Ben Hamed. Page 27

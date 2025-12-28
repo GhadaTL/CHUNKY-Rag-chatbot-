@@ -1,0 +1,300 @@
+Année Universitaire 2025-2026
+Auditoire : 2 IDSD
+Cours : Machine Learning
+Arbre de Décision
+Bassem Ben Hamed
+Prof. des Univ. à l’ENET’Com
+Département Math. & BI
+Cours Machine Learning. Bassem Ben Hamed. Page 1
+Fonction d’approximation
+Position du problème
+𝒳
+Ensemble d’instances possibles
+•
+𝒴
+Ensemble de labels possibles
+•
+Fonction cible inconnue 𝑓: 𝒳 → 𝒴
+•
+𝐻 = ℎ ∣ ℎ: 𝒳 → 𝒴
+Ensemble de fonctions hypothèses
+•
+Entrées : Exemples d’entraînements d’une fonction cible 𝑓
+ℎ ∈ 𝐻
+Sortie : Hypothèse qui se rapproche le mieux de
+𝑓
+Cours Machine Learning. Bassem Ben Hamed. Page 2
+Echantillon de jeu de données
+Colonnes notées features 𝑋
+•
+𝑖
+< 𝐱 , 𝑦 >
+Lignes notées instances étiquetées
+• 𝑖 𝑖
+Etiquette indique si une partie de Tennis a été jouée
+•
+Cours Machine Learning. Bassem Ben Hamed. Page 3
+Arbre de décision
+Un arbre de décision possible pour une base de données étiquetées.
+Chaque noeud interne : test sur l’attribut 𝑋
+•
+𝑖
+Chaque branche d’un noeud : sélectionne une valeur pour 𝑋
+•
+𝑖
+Chaque noeud feuille : prédire 𝑌 (ou 𝑝(𝑌 ∣ 𝑥 ∈ feuille))
+•
+Quelle prédiction prendrons pour
+Cours Machine Learning. Bassem Ben Hamed. Page 4
+Si les features sont continues, les nœuds internes peuvent tester la valeur d'une entité
+par rapport à un seuil.
+Cours Machine Learning. Bassem Ben Hamed. Page 5
+Apprentissage de l'arbre de décision
+Position du problème
+𝒳
+Ensemble d’instances possibles
+𝐱 ∈ 𝒳
+Chaque instance est un vecteur de caractéristiques
+•
+Exemple : <Humidity = low, Wind = weak, Outlook = rain, Temp = hot>
+•
+Fonction cible inconnue 𝑓: 𝒳 → 𝒴
+𝑦
+• est une valeur discrète
+𝐻 = ℎ ∣ ℎ: 𝒳 → 𝒴
+Ensemble de fonctions hypothèses
+ℎ
+Chaque hypothèse est un arbre de décision
+•
+𝐱 𝑦
+arbres trie en feuille, ce qui attribue
+•
+Cours Machine Learning. Bassem Ben Hamed. Page 6
+Etapes de Machine Learning (par Batch)
+𝑋, 𝑌 = < 𝐱 , 𝑦 >
+Etant donné des données d’entraînement étiquetées
+𝑖 𝑖 1≤𝑖≤𝑛
+Supposons que 𝐱 ∼ 𝒟 𝒳 avec 𝑦 = 𝑓 target 𝐱
+𝑖 𝑖 𝑖
+Former le modèle
+model := classifer.train(𝑋, 𝑌)
+Appliquer le modèle aux nouvelles données
+𝐱 ∼ 𝒟 𝒳
+Etant donnée une nouvelle instance non étiquetée
+𝐱
+y := model.predict( )
+prediction
+Cours Machine Learning. Bassem Ben Hamed. Page 7
+Exemple d'application: un arbre pour prédire le risque de
+césarienne
+Cours Machine Learning. Bassem Ben Hamed. Page 8
+Partition induite par l'arbre de décision
+Cours Machine Learning. Bassem Ben Hamed. Page 9
+Arbre de décision - Frontière de décision
+L’arbre de décision divise l’espace des features en des hyper-rectangles suivant les
+•
+axes
+Chaque région rectangulaire est étiquetée avec un seul label (ou une distribution de
+•
+probabilité sur les étiquettes)
+Cours Machine Learning. Bassem Ben Hamed. Page 10
+Expressivité
+Les arbres de décision peuvent représenter n'importe quelle fonction booléenne des
+•
+attributs d’entrée.
+La table de vérité
+donne le chemin
+vers la feuille
+Dans le pire des cas, l'arbre nécessitera de nombreux nœuds.
+Cours Machine Learning. Bassem Ben Hamed. Page 11
+Expressivité
+Les arbres de décision ont un espace d'hypothèses de taille variable
+Lorsque le nombre de nœuds (ou la profondeur) augmente, l’espace des hypothèses
+•
+augmente
+Profondeur 1 («decision stump») : peut représenter n'importe quelle fonction
+❖
+booléenne d’un feature.
+Profondeur 2 : tout booléen de deux features; certains impliquant trois features
+❖
+𝑥 ∧ 𝑥 ∨ ¬𝑥 ∧ ¬𝑥
+(exemple : )
+1 2 1 3
+Etc.
+❖
+Cours Machine Learning. Bassem Ben Hamed. Page 12
+Autre exemple : Restauration (Russel &
+Norvig)
+Modéliser la décision d'un client d'attendre (ou non) une table dans un restaurant.
+Cours Machine Learning. Bassem Ben Hamed. Page 13
+Est-ce le meilleur arbre de décision?
+Cours Machine Learning. Bassem Ben Hamed. Page 14
+Biais de préférence: le rasoir d'Ockham
+Principe déclaré par William of Ockham (1285-1347)
+« Les entités ne doivent pas être multipliées au-delà de la nécessité »
+Idée : l'explication cohérente la plus simple est la meilleure
+Par conséquent, le plus petit arbre de décision qui correctement classe tous les
+exemples de formation est le meilleur
+Trouver le plus petit arbre de décision disponible est un problème difficile
+•
+Au lieu de construire le plus petit arbre absolu conforme aux exemples
+•
+d’entraînement, construisez-en un assez petit
+Cours Machine Learning. Bassem Ben Hamed. Page 15
+Algorithme de base pour les arbres de
+décision
+C’est l’algorithme ID3 (Iterative Dichotomiser 3) par Ross Quinlan
+noeud = racine de l'arbre de décision
+Boucle principale :
+1. A := attribut de décision «meilleur» pour le nœud suivant
+2. Affectez A comme attribut de décision pour le nœud
+3. Pour chaque valeur de A, créez un nouveau descendant du noeud
+4. Triez les exemples de formation dans les nœuds feuilles
+5. Si les exemples de formation sont parfaitement classés, arrêtez. Sinon, revenez sur les
+nouveaux nœuds feuilles
+Comment choisir quel attribut est le meilleur ?
+Cours Machine Learning. Bassem Ben Hamed. Page 16
+Choisir le meilleur attribut
+Clé du problème : choisir l'attribut pour diviser un ensemble donné d’exemples
+Quelques possibilités sont :
+•
+- Random : sélectionnez n'importe quel attribut au hasard
+- Least-Values : choisissez l'attribut avec le plus petit nombre de valeurs possibles
+- Most-Values : choisissez l'attribut avec le plus grand nombre de valeurs possibles
+Max-Gain : choisissez l'attribut qui a le plus grand gain d'information attendu
+-
+(c’est-à-dire; l’attribut qui entraîne la plus petite taille attendue des sous-arbres
+enracinés)
+L'algorithme ID3 utilise la méthode Max-Gain pour sélectionner le meilleur attribut
+•
+Cours Machine Learning. Bassem Ben Hamed. Page 17
+Choisir un attribut
+Idée : un bon attribut divise les exemples en sous-ensembles qui sont (idéalement)
+«tous positifs» ou «tous négatifs»
+Quelle division est la plus informative : Patrons ? ou Type ?
+Cours Machine Learning. Bassem Ben Hamed. Page 18
+Arbre de décision ID3
+Cours Machine Learning. Bassem Ben Hamed. Page 19
+Comparer deux arbres de décision
+Cours Machine Learning. Bassem Ben Hamed. Page 20
+Gain d’information
+Quel test est le plus informatif?
+Diviser si le solde dépasse 50K Diviser si le candidat est employé
+Cours Machine Learning. Bassem Ben Hamed. Page 21
+Gain d’information
+Impureté/Entropie (informelle)
+Mesure le niveau d’impureté dans un groupe d’exemples.
+Cours Machine Learning. Bassem Ben Hamed. Page 22
+Impureté
+Cours Machine Learning. Bassem Ben Hamed. Page 23
+Entropie
+C’est une façon courante pour mesurer l’impureté
+L’entropie 𝐻(𝑋) d’une variable aléatoire 𝑋 est donnée par :
+𝐻(𝑋)
+est le nombre attendu de bits nécessaires pour coder une valeur tirée au hasard
+de 𝑋 (sous le code le plus efficace)
+Pourquoi ? Théorie de l’information :
+Le code le plus efficace affecte -log P (𝑋 = i) bits à encoder le message 𝑋 = i
+• 2
+Ainsi, le nombre attendu de bits pour coder un 𝑋 aléatoire est :
+•
+𝑛
+∑ 𝑃(𝑋 = 𝑖) −log 𝑃(𝑋 = 𝑖)
+2
+𝑖=1
+Cours Machine Learning. Bassem Ben Hamed. Page 24
+Exemple : Code de Huffman
+En 1952, l'étudiant du MIT, David Huffman, a conçu, au cours d'un
+•
+devoir, un schéma de codage élégant qui est optimal dans le cas où les
+probabilités de tous les symboles sont des puissances de 0.5.
+Un code Huffman peut être construit de la manière suivante :
+•
+- Classez tous les symboles par ordre de probabilité d'occurrence
+- Combiner successivement les deux symboles de probabilité la plus faible
+pour former un nouveau symbole composite; finalement on va construire
+un arbre binaire où chaque nœud est la probabilité de tous les nœuds en
+dessous
+- Tracez un chemin vers chaque feuille, en notant la direction à chaque
+nœud
+Cours Machine Learning. Bassem Ben Hamed. Page 25
+Exemple de code de Huffman
+Cours Machine Learning. Bassem Ben Hamed. Page 26
+Cas de deux classes
+Quelle est l'entropie d'un groupe dans lequel tous
+les exemples appartiennent à la même classe ?
+Entropie = -1 . log (1) = 0
+2
+Ce n’est pas un bon ensemble d’entraînement pour
+l’apprentissage
+Quelle est l'entropie d'un groupe avec 50% dans
+l'une ou l'autre classe ?
+Entropie = -0.5 . log (0.5) - 0.5 . log (0.5) = 1
+2 2
+C’est un bon ensemble d’entraînement pour
+l’apprentissage
+Cours Machine Learning. Bassem Ben Hamed. Page 27
+Entropie d’échantillon
+Cours Machine Learning. Bassem Ben Hamed. Page 28
+Gain d’information
+On veut déterminer quel attribut dans un ensemble de vecteurs de
+caractéristiques d'apprentissage est le plus utile pour discriminer
+les classes à apprendre
+Le gain d'information nous indique l'importance d'un attribut
+donné des vecteurs de caractéristiques
+On l’utilise pour décider de l'ordre des attributs dans les nœuds
+d'un arbre de décision
+Cours Machine Learning. Bassem Ben Hamed. Page 29
+De l’entropie au gain d’information
+Cours Machine Learning. Bassem Ben Hamed. Page 30
+Gain d’information
+Le gain d'information est l'information mutuelle entre l'attribut d'entrée A et la
+variable cible Y
+Le gain d'information est la réduction attendue de l'entropie de la variable cible Y pour
+l'échantillon de données S, en raison du tri sur la variable A
+Cours Machine Learning. Bassem Ben Hamed. Page 31
+Calcul du gain d’information
+Cours Machine Learning. Bassem Ben Hamed. Page 32
+Construction d'arbre de décision basée sur
+l'entropie
+Quinlan a suggéré un gain d'information dans son système ID3 et plus tard le
+rapport de gain, tous deux basés sur l'entropie.
+Cours Machine Learning. Bassem Ben Hamed. Page 33
+Utilisation du gain d'informations pour construire un arbre
+de décision
+Inconvénients du gain d’informations :
+Il préfère les attributs avec un grand nombre de valeurs qui divisent les données en
+•
+petits sous-ensembles purs
+Le rapport de gain de Quinlan utilise la normalisation pour améliorer cela
+•
+Cours Machine Learning. Bassem Ben Hamed. Page 34
+Exemples d’entraînement
+Cours Machine Learning. Bassem Ben Hamed. Page 35
+Choisir le prochain attribut
+Cours Machine Learning. Bassem Ben Hamed. Page 36
+Cours Machine Learning. Bassem Ben Hamed. Page 37
+Quel arbre devra-t-on produire ?
+ID3 effectue une recherche
+•
+heuristique dans l'espace des arbres
+de décision
+Il s'arrête au plus petit arbre
+•
+acceptable. Pourquoi ?
+Rasoir d’Occam : préférez l'hypothèse
+la plus simple qui correspond aux
+données
+Cours Machine Learning. Bassem Ben Hamed. Page 38
+Comment ça marche ?
+De nombreuses études de cas ont montré que les arbres de décision sont
+parfois plus précis que les experts humains.
+1. Une étude de diagnostic du cancer du sein a permis aux humains de
+classer correctement les exemples 65% du temps; l'arbre de décision a
+classé correctement 72% des cas
+2. British Petroleum a conçu un arbre de décision pour la séparation gazole-
+huile pour les plates-formes pétrolières offshore qui a remplacé un
+système expert fondé sur des règles antérieur
+3. Cessna a conçu un contrôleur de vol d'avion en utilisant 90 000 exemples
+et 20 attributs par exemple
+Cours Machine Learning. Bassem Ben Hamed. Page 39

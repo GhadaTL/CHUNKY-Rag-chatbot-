@@ -1,0 +1,1 @@
+lete(w)  w w  2 andsetthelearningrateatt 2/(m+l).inserting x w and a w  in (4.5.26) and using  f(w ) 0 implies 7.8. strictconvexity 449 ml 1 g (w w )   w w  2+  g 2. m+l m+l using this and (7.3.1) and t 2/(m+l), e(w+) e(w) 2tg (w w )+t2 g 2 (cid 18) (cid 19) (cid 18) (cid 19) ml 2t   1 2t e(w)+ t2   g 2 m+l m+l (cid 18) l m (cid 19)2   e(w).

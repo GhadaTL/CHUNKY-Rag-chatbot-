@@ -1,0 +1,1 @@
+(2.7.7) for a as in (2.3.4), the projection matrix onto the null space is     1  2 1 p  i a+a  1    2 4  2     6    1  2 1 the result (2.7.6) can be written as row rank plus nullity equals source space dimension for any matrix, the row rank plus the nullity equals the dimension of the source space.

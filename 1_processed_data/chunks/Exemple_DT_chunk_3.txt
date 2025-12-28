@@ -1,0 +1,1 @@
+gain(windy) 0.048 bits (cid 121) choix de l attribut outlook pour le premier test bassem ben hamed exemple d arbre de d ecision juillet 2018 24 / 25 arbre final obtenu bassem ben hamed exemple d arbre de d ecision juillet 2018 25 / 25

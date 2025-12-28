@@ -1,0 +1,1 @@
+in the two-dimensional plotting code below, reduced is an array of shape (60000,3), but we use only the top two components 0 and 1. when the rows are plotted as a scatterplot, we obtain figure 3.23. note the rows are 3.5. principalcomponentanalysis 197 plotted grouped by color, to match the legend, and each plot point s color is determined by the value of its label.

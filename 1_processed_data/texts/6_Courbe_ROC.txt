@@ -1,0 +1,218 @@
+Année Universitaire 2025-2026
+Auditoire : 2 IDSD
+Cours : Machine Learning
+Courbe ROC
+Bassem Ben Hamed
+Prof. des Univ. à l’ENET’Com
+Département Math. & BI
+Cours Machine Learning. Bassem Ben Hamed. Page 1
+Nécessité d’évaluer les modèles de prédiction
+Evaluer les performances d’un modèle de prédiction est primordial
+1. Pour savoir si le modèle est globalement significatif. Mon modèle traduit-il
+vraiment une causalité ?
+2. Pour se donner une idée des performances en déploiement. Quelle sera la fiabilité
+(les coûts associés) lorsque j’utiliserai un modèle ?
+3. Pour comparer plusieurs modèles candidats. Lequel parmi plusieurs modèles sera
+le plus performant compte tenu de mes objectifs ?
+Le taux d’erreur semble être un indicateur synthétique pertinent, il indique (estime)
+la probabilité de mal classer un individu de la population.
+Les autres indicateurs sont très intéressant également (sensibilité/rappel,
+précision/spécificité) mais obligent à surveiller plusieurs valeurs simultanément.
+Cours Machine Learning. Bassem Ben Hamed. Page 2
+Coûts indissociables de la prise de décision
+Les conséquences des mauvaises affectations ne sont jamais symétriques, cet
+indicateur de l’erreur n’en tient pas compte :
+Désigner comme « malade » un individu « sain » n’implique pas les mêmes
+-
+conséquences que désigner comme « sain » un individu « malade ».
+Accuser de fraude un innocent est différent de laisser passer un fraudeur.
+-
+Cours Machine Learning. Bassem Ben Hamed. Page 3
+Quelles sont les questions qui se posent ?
+1. Comment exprimer les conséquences des mauvaises affectations ? On utilise
+généralement une matrice de coûts.
+𝛼 = 𝛿 = 0
+Usuellement ; mais pas
+-
+𝛼, 𝛿 < 0
+toujours, parfois , le coût est
+Cas ou 𝑦 possède 𝑘 = négatif, c-à-d un gain (ex. Accorder un
+2 crédit à un client fiable).
+modalités
+𝛼 = 𝛿 = 0, 𝛽 = 𝛾 = 1
+(le plus fréquent) - Si , c’est le schéma
+initial de la minimisation d’erreur.
+2. Comment exploiter les coûts lors de l’évaluation des modèles ?
+Toujours à partir de la matrice de confusion qui indique la structure de l’erreur.
+-
+Exploiter la matrice des coûts, afin de produire un indicateur synthétique qui
+-
+permet la comparaison des modèles.
+3. Comment exploiter les coûts lors de la construction de modèles ?
+Le modèle de référence est celui élaboré sans els coûts.
+-
+On obtient une meilleure évaluation si on exploite judicieusement les coûts.
+-
+Cours Machine Learning. Bassem Ben Hamed. Page 4
+Indicateur synthétique tenant compte des
+coûts
+Matrice de confusion : indique la Matrice des coûts de mauvais
+stricture de l’erreur du modèle, classement : quantifie les erreurs,
+c-à-d de quelle manière se c-à-d ce que coûte chaque type
+trompe le modèle. d’erreur.
+Ainsi, le coût moyen de mauvais classement du modèle 𝑀 est :
+1
+𝐶(𝑀) = 𝑎. 𝛼 + 𝑏. 𝛽 + 𝑐. 𝛾 + 𝑑. 𝛿
+𝑛
+Commentaires :
+Son interprétation est assez difficile.
+•
+Quoiqu’il en soit, il permet de comparer les performances des modèles.
+•
+Plus faible sera le coût moyen de mauvais classement, meilleur sera le modèle.
+•
+Le calcul doit être réalisé sur un échantillon test ou en validation croisée.
+•
+Cours Machine Learning. Bassem Ben Hamed. Page 5
+Taux d’erreur : Indicateur trop réducteur
+Schéma habituel d’évaluation des
+modèles
+Conclusion : Modèle 1 serait meilleur que le modèle 2
+Cette conclusion, basée sur l’échantillon test, suppose que la matrice de coût de
+mauvais classement est symétrique et unitaire.
+Cours Machine Learning. Bassem Ben Hamed. Page 6
+Coût de mauvaise affectation non-symétrique
+Conclusion : Modèle 2 serait meilleur que le modèle 1 dans ce cas.
+Les matrices de coûts sont souvent le résultat d’opportunités conjoncturelles.
+𝑀 𝑀
+Faudrait-il tester toutes les matrices de coûts possibles pour comparer et ?
+1 2
+Peut-on bénéficier d’un dispositif qui permet de comparer globalement les modèles,
+indépendamment de la matrice de coût de mauvaise affectation ?
+Cours Machine Learning. Bassem Ben Hamed. Page 7
+Problème de distributions déséquilibrées
+Lorsque les classes sont très déséquilibrées, la matrice de confusion et surtout le taux
+d’erreur donnent souvent une fausse idée de la qualité de l’apprentissage.
+Apprentissage Test
+Le classifier par défaut (prédire systématiquement No), propose un taux d’erreur de
+238/4000 = 0.0595.
+Moralité : modéliser ne servirait à rien dès que les classes sont très déséquilibrées.
+Cette anomalie est liée au fait qu’on veut absolument que le modèle réalise une
+affectation (positive ou négative). Or dans de nombreux domaines, ce qui intéresse le
+plus, c’est de mesurer la proportion à être positif ou négatif.
+Cours Machine Learning. Bassem Ben Hamed. Page 8
+Courbe ROC (Receiving Operating
+Characteristics)
+La courbe ROC est un outil d’évaluation et de comparaison des modèles.
+1. Indépendant des matrices de coûts de mauvaise affectation.
+Il permet de savoir si 𝑀 sera toujours meilleur que 𝑀 quelle que soit la matrice de coût.
+1 2
+2. Opérationnel même dans le cas des distributions très déséquilibrées.
+Sans les effets pervers de la matrice de confusion liés à la nécessité de réaliser une affectation.
+3. Résultats valables même si l’échantillon test n’est pas représentatif.
+Tirage prospectif ou tirage rétrospectif : les indications fournies restent les mêmes.
+4. Un outil graphique qui permet de visualiser les performances.
+Un seul coup d’oeil doit permettre de voir le(s) modèle(s) susceptible(s) d’être choisi(s).
+5. Un indicateur synthétique associé.
+Aisément interprétable.
+Sa portée va largement au-delà des interprétations (indicateurs) issues de l’analyse de
+la matrice de confusion.
+Cours Machine Learning. Bassem Ben Hamed. Page 9
+Cadre de l’utilisation de la courbe ROC
+On est dans un problème à 2 classes ou dans tous autre cas où on a la possibilité de
+ℙ(𝑦 =+∣ 𝑋)
+définir la modalité (+) de la variable à prédire. Le modèle fournit .
+Cours Machine Learning. Bassem Ben Hamed. Page 10
+Principe de la courbe ROC
+Matrice de confusion
+TVP = Rappel = Sensibilité = VP/Positifs
+TFP = 1 - Spécificité = FN/Négatifs
+ℙ 𝑦 =+∣ 𝑋 ≥ ℙ 𝑦 =−∣ 𝑋 ℙ(𝑦 =+∣
+Principe : équivaut à une règle d’affectation
+𝑋) ≥ 0.5
+(seuil = 0.5).
+𝑀𝐶
+Cette règle d’affectation fournit une matrice de confusion , et donc 2
+1
+𝑇𝑉𝑃 𝑇𝐹𝑃
+indicateurs et .
+1 1
+𝑀𝐶 𝑇𝑉𝑃
+Si on choisit un autre seuil (par exemple 0.6), on obtiendra et donc et
+2 2
+𝑇𝐹𝑃 𝑀𝐶 𝑇𝑉𝑃 𝑇𝐹𝑃
+. Etc, , et .
+2 𝑖 𝑖 𝑖
+L’idée de la courbe ROC est de faire varier le « seuil » de 1 à 0 et, pour chaque cas,
+calculer le TVP et le TFP que l’on reporte dans un graphique : en abscisse le TFP et
+en ordonnée le TVP.
+Cours Machine Learning. Bassem Ben Hamed. Page 11
+Construction de la courbe ROC
+Cours Machine Learning. Bassem Ben Hamed. Page 12
+Construction de la courbe ROC (suite)
+Cours Machine Learning. Bassem Ben Hamed. Page 13
+Interprétation : AUC (Aire Sous la Courbe)
+AUC indique la probabilité pour que la fonction SCORE place un positif devant un
+négatif (dans le meilleur des cas AUC = 1).
+Si SCORE classe au hasard les individus (c-à-d le modèle de prédiction ne sert à rien),
+AUC = 0.5. Dans le graphique, c’est symbolisé par al diagonale principale.
+Cours Machine Learning. Bassem Ben Hamed. Page 14
+AUC et calcul pratique
+Cours Machine Learning. Bassem Ben Hamed. Page 15
+AUC et calcul pratique (Statistique de Mann-
+Whitney)
+Cours Machine Learning. Bassem Ben Hamed. Page 16
+AUC et calcul pratique (Dénombrer les
+inversions)
+Cours Machine Learning. Bassem Ben Hamed. Page 17
+Interprétation : dominance
+𝑀 𝑀
+Comment montrer que sera toujours meilleur que , quelle que soit la matrice de
+1 2
+coût de mauvaise affectation utilisée ?
+𝑀
+La courbe de est toujours
+1
+𝑀
+« au-dessus » de celle de :
+2
+il ne peut pas exister de
+situation (matrice de coût de
+𝑀
+mauvais classement) où
+2
+serait un meilleur modèle de
+prédiction.
+Cours Machine Learning. Bassem Ben Hamed. Page 18
+Enveloppe convexe : sélection de modèles
+Parmi un ensemble de modèles candidats, comment éliminer d’office ceux qui ne seront
+pas intéressants ?
+L’enveloppe convexe est formée par les
+courbes qui, à un moment ou un autre, n’ont
+aucune courbe « au-dessus » d’elles.
+𝑀
+1
+Les courbes situées sur cette enveloppe
+correspondent aux modèles qui sont
+potentiellement les plus performants pour
+une matrice de coût donnée.
+Les modèles qui ne participent jamais à cette
+enveloppe peuvent être éliminés.
+Dans cet exemple, l’enveloppe convexe est
+formée par les courbes 𝑀 et 𝑀 .
+3 2
+𝑀
+est dominé par tous les modèles, il peut être éliminé.
+1
+𝑀 peut être meilleur que 𝑀 dans certains cas, mais il sera moins bon que le 𝑀 , il peut être éliminé.
+4 3 2
+Cours Machine Learning. Bassem Ben Hamed. Page 19
+Conclusion
+Dans de nombreuses applications, la courbe ROC fournit des informations plus
+intéressantes sur la qualité de l’apprentissage que le simple taux d’erreur.
+C’est surtout vrai lorsque les classes sont très déséquilibrées, et lorsque le coût de
+mauvaise affectation est susceptible de modifications.
+Il faut néanmoins que l’on ait une classe cible (positive) clairement identifiée et que la
+ℙ 𝑦 =+∣ 𝑋 .
+méthode d’apprentissage puisse fournir un SCORE proportionnel à
+Cours Machine Learning. Bassem Ben Hamed. Page 19

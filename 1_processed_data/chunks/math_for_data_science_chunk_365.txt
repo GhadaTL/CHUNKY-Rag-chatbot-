@@ -1,0 +1,1 @@
+if the columns of w are (w ,w ,...,w ), and b   (b ,b ,...,b ), then 1 2 d 1 2 d y  wtx+b is equivalent to levels corresponding to d hyperplanes y  w  x+b , 1 1 1 y  w  x+b , 2 2 2 (7.6.11) ... ... y  w  x+b . d d d thescalarsy ,y ,...,y aretheoutputscorrespondingtothesamplexand 1 2 d weight (w,b).

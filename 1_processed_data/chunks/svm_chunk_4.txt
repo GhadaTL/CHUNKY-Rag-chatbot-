@@ -1,0 +1,1 @@
+auditoire 2idsd a.u.2025/2026 bassembenhamed (enet com) machines avecteursdesupport 10/50 marge g eom etrique definition la marge g eom etrique   (x) d un classificateur lin eaire h   x (cid 55)  w  x +b h en un point x est sa distance euclidienne  a l hyperplan w  x +b   0    w  x +b    (x)   .

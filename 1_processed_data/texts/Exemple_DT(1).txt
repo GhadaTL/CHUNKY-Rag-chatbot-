@@ -1,0 +1,110 @@
+Exemple d’arbre de d´ecision
+Bassem Ben Hamed
+Juillet 2018
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 1 / 25
+Exemple introductif
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 2 / 25
+Nœud racine de l’arbre
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 3 / 25
+Comment éclater le nœud racine ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 4 / 25
+Comment éclater le nœud racine ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 5 / 25
+Comment éclater le nœud racine ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 6 / 25
+Comment éclater le nœud racine ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 7 / 25
+Quelle est la variable à choisir ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 8 / 25
+Quelle est la variable à choisir ?
+Il faut choisir la variable qui :
+mène à la création de nœuds fils les plus purs
+(cid:121)
+possible.
+diminue le plus possible le désordre
+(cid:121)
+(l’entropie) de la classe à prédire dans les
+nœuds fils.
+mène à une nouvelle partition d’individus qui
+(cid:121)
+diminue l’entropie en cours.
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 9 / 25
+Quelle est la variable à choisir ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 10 / 25
+Deuxième partition de l’arbre
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 11 / 25
+Quel est le nœud à éclater ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 12 / 25
+Quelle est la variable à choisir ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 13 / 25
+Quelle est la variable à choisir ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 14 / 25
+Quelle est la variable à choisir ?
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 15 / 25
+Troisième partition de l’arbre
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 16 / 25
+Quatrième partition de l’arbre
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 17 / 25
+Mesure d’impureté
+(cid:121) Le critères de choix de chaque nœud est la notion de mesure
+d’impureté
+Cette mesure doit :
+être égale à zéro pour un nœud pur de l’arbre de décision
+(cid:121)
+(cid:121) être croissante en fonction du désordre d’un nœud. Plus le
+désordre est grand, plus la valeur de la mesure est grande.
+(cid:121) avoir des valeurs additives pour évaluer le désordre d’une
+partition de l’arbre de décision.
+Entropie de Shannon
+Entropie de Boltzmann
+Index de Gini
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 18 / 25
+Entropie de Shannon
+Shannon en 1949 a proposé une mesure
+(cid:121)
+d’entropie valable pour les distributions
+de probabilité.
+Pour un nœud s, l’entropie d'information
+(cid:121)
+est :
+où pi est la probabilité de la classe Ci.
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 19 / 25
+Entropie de Shannon
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 20 / 25
+Entropie de Shannon
+Pour une partition S l’entropie d'information
+(cid:121)
+est :
+où I(s) est l’entropie d’information du nœud s
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 21 / 25
+Entropie de Shannon
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 22 / 25
+Entropie de Shannon
+Critère de partitionnement
+Gain d’incertitude:
+(cid:121)
+Objectif : Maximiser le gain d’incertitude
+Un nœud p est terminal si : tous les
+(cid:121)
+éléments associés à ce nœud sont dans une
+même classe ou si aucun test n’a pu être
+sélectionner
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 23 / 25
+Entropie de Shannon
+Pour les exemples initiaux
+I(S) = - 9/14 log2(9/14) - 5/14 log2(5/14)
+Entropie de l’arbre associé au test sur Outlook ?
+E(Outlook) = 5/14 I(S11) + 4/14 I(S12) + 5/14 I(S13)
+(cid:121)
+Gain(Outlook) = 0.940 - 0.694 = 0.246 bits
+(cid:121)
+Gain(Temperature) = 0.029 bits
+(cid:121)
+Gain(Humidity) = 0.151 bits
+(cid:121)
+Gain(Windy) = 0.048 bits
+(cid:121)
+Choix de l’attribut Outlook pour le premier test
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 24 / 25
+Arbre final obtenu
+Bassem Ben Hamed Exemple d’arbre de d´ecision Juillet 2018 25 / 25

@@ -1,0 +1,1 @@
+(4) h  w  2 la marge g eom etrique   d un classificateur lin eaire h pour un  echantillon h s   (x ,...,x ) est la plus petite marge g eom etrique parmi tous les 1 m points de l  echantillon       min   (x ), h h i i  m  c est- a-dire la distance de l hyperplan d efinissant h aux points les plus proches de l  echantillon.

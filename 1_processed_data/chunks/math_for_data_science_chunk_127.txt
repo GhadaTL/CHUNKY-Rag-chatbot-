@@ -1,0 +1,1 @@
+(cid 112) (cid 112) (cid 112)   d  v ,  d  v ,...,  d  v 1 1 2 2 d d is centered and has variance q. the vectors in this dataset are the principal components of q. sincev ,v ,...,v isanorthonormalbasis,by (2.9.4),everyvectorv can 1 2 d be written v  (v v )v +(v v )v +   +(v v )v .

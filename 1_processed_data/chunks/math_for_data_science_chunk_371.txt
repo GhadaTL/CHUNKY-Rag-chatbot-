@@ -1,0 +1,1 @@
+7.7. regressionexamples 437 more generally, given a dataset x , x , ..., x in rd, and scalar targets 1 2 n y , y , ..., y , we want to minimize 1 2 n n (cid 88) j(w,w )  (y  w x  w )2 0 k k 0 k 1 over all weight vectors w in rd and scalars w .

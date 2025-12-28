@@ -1,0 +1,157 @@
+Année Universitaire 2025-202
+Auditoire : 2 IDSD
+Cours : Machine Learning
+Evaluation
+Bassem Ben Hamed
+Prof. des Univ. à l’ENET’Com
+Département Math. & BI
+Cours Machine Learning. Bassem Ben Hamed. Page 1
+Etapes du Machine Learning
+𝑛
+𝑋, 𝑌 = 𝑥 , 𝑦
+Etant donné un jeu de données d’entraînement étiqueté .
+𝑖 𝑖 𝑖=1
+𝑥 ∼ 𝒟 𝑋 𝑦 = 𝑓 𝑥
+Supposons que pour chaque , on a : .
+𝑖 𝑖 𝑡𝑎𝑟𝑔𝑒𝑡 𝑖
+Apprentissage du modèle
+←
+(𝑋, 𝑌)
+model classifier.train
+Appliquer le modèle à une nouvelle instance
+𝑥 ∼ 𝒟 𝑋 𝑦 ← (𝑥)
+Etant donné une instance non étiquetée , model.predict
+𝑝𝑟𝑒𝑑𝑖𝑐𝑡𝑖𝑜𝑛
+Cours Machine Learning. Bassem Ben Hamed. Page 2
+Métriques de classification
+Cours Machine Learning. Bassem Ben Hamed. Page 3
+Matrice de confusion
+Etant donné un jeu de données avec des instances positives P et des instances négatives N
+Supposons qu’on utilise un classifieur pour identifier les cas positifs (pour la recherche
+d’informations, par exemple)
+Cours Machine Learning. Bassem Ben Hamed. Page 4
+Jeux de données d’entraînement et de test
+Jeu d’entraînement : utiliser pour concevoir le modèle
+Jeu de test : nouveaux données, non utiliser dans le processus d’apprentissage
+La performance d’entraînement est souvent un mauvais indicateur de la
+performance de généralisation
+La généralisation est ce qui nous intéresse le plus en machine learning
+-
+Sur-ajustement facile sur le jeu d’entraînement
+-
+La performance des données de test est un bon indicateur de la performance
+-
+du modèle (par exemple, test_accuracy est plus importante que
+training_accuracy)
+Cours Machine Learning. Bassem Ben Hamed. Page 5
+Limite de décision simple
+Cours Machine Learning. Bassem Ben Hamed. Page 6
+Limite de décision complexe
+Cours Machine Learning. Bassem Ben Hamed. Page 7
+Phénomène de sur-ajustement
+Modèle complexe Modèle simple
+Cours Machine Learning. Bassem Ben Hamed. Page 8
+Comment le sur-ajustement affecte la prédiction?
+Cours Machine Learning. Bassem Ben Hamed. Page 9
+Comparer les classifieurs
+𝐶 𝐶
+Supposons qu’on a deux classifieurs, et , et on veut choisir le meilleur
+1 2
+à utiliser pour les prédictions futures.
+Peut-on choisir l’accuracy d’entraînement entre les deux?
+Non! Par exemple :
+𝐶 𝐶
+: Arbre de décision (DT) et : Réseau de neurones (NN).
+1 2
+On peut avoir training_accuracy(NN) = 100%, mais pas forcément c’est le
+meilleur.
+Le choix sera plutôt porté sur le test_accuracy.
+Cours Machine Learning. Bassem Ben Hamed. Page 10
+Ensembles d’entraînement et de test
+Idée :
+Ajuster votre modèle avec
+Training Data …
+Puis tester la précision du
+modèle avec Test data
+Cours Machine Learning. Bassem Ben Hamed. Page 11
+𝑘-Fold Cross-Validation
+Pourquoi choisir juste une division particulière des données?
+En principe, on devra le faire plusieurs fois car les performances peuvent
+*
+être différentes pour chaque division.
+𝑘-Fold Cross-Validation (exemple : 𝑘 = 10 )
+𝑛
+Partitionner aléatoirement l'ensemble de données complet de instances en
+*
+𝑘 sous-ensembles disjoints (chacun approximativement de taille 𝑛Τ𝑘).
+Choisir tour à tour chaque sous-ensemble comme jeu de test; ajuster le
+*
+modèle sur les autres sous-ensembles.
+Calculer des statistiques sur les 𝑘 performances de test.
+*
+𝑘 = 𝑛
+On peut également "laisser de côté CV" quand .
+*
+Cours Machine Learning. Bassem Ben Hamed. Page 12
+3
+Exemple : -Fold CV
+Cours Machine Learning. Bassem Ben Hamed. Page 13
+Optimisation des paramètres du modèle
+On peut également utiliser CV pour choisir les valeurs des paramètres du modèle P
+𝑝 ∈ 𝑣𝑎𝑙𝑢𝑒𝑠(𝑃)
+Rechercher dans l'espace des valeurs des paramètres , puis évaluer
+-
+1
+𝑃 = 𝑝
+le modèle avec sur l’ensemble de validation.
+1
+Choisir une autre valeur 𝑝 avec une performance de validation supérieure.
+-
+2
+𝑃 = 𝑝 .
+Ajuster le modèle sur l’ensemble d’entraînement avec
+-
+2
+Cours Machine Learning. Bassem Ben Hamed. Page 14
+Plus sur la validation croisée
+La validation croisée génère une estimation approximative de l'efficacité du
+classificateur sur les données
+𝑘 → 𝑛
+Quand , le modèle devient plus précis (plus de données
+-
+d’entraînement)
+Mais, CV devient plus coûteux en calcul
+-
+𝑘 < 𝑛
+Choisir est un compromis
+-
+La moyenne des performances sur différentes partitions est plus robuste
+qu'une simple partition de train/validation de données
+Il est toujours préférable de faire un CV à plusieurs reprises
+Cours Machine Learning. Bassem Ben Hamed. Page 15
+Essais multiples de 𝑘-Fold CV
+𝑡
+1. Boucle pour essais
+𝑡 × 𝑘
+2. Calculer des statistiques sur les test de performances
+Cours Machine Learning. Bassem Ben Hamed. Page 16
+Comparer plusieurs classifieurs
+𝑡
+1. Boucle pour essais
+𝑡 × 𝑘
+2. Calculer des statistiques sur les test de performances (ça permet de
+faire des statistiques sommaires par paires)
+Cours Machine Learning. Bassem Ben Hamed. Page 17
+Construire des courbes d’apprentissage
+𝑡
+1. Boucle pour essais
+𝑡 × 𝑘
+2. Calculer des statistiques sur les test de performances
+Cours Machine Learning. Bassem Ben Hamed. Page 18
+Courbe d’apprentissage
+Montre les performances par rapport aux # d’exemples d’entraînement
+Calculer sur une seule division de training/test
+-
+Ensuite, moyenne sur plusieurs essais de CV
+-
+Cours Machine Learning. Bassem Ben Hamed. Page 19

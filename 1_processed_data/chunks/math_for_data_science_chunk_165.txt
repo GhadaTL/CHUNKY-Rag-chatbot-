@@ -1,0 +1,1 @@
+here is code that returns the projection matrix p ( 2.7) onto the span of the eigenvectors v , v , ..., v 1 2 n corresponding to the top n eigenvalues of q. from numpy import   from numpy.linalg import eigh   projection matrix onto top n   eigenvectors of variance   of dataset 194 chapter3.

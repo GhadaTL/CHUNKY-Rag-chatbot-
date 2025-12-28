@@ -1,0 +1,1 @@
+la norme induite par le produit scalaire dans l espace de caract eristiques h est not ee     , avec  w     w,w  pour tout h h w   h. les espaces de caract eristiques associ es  a k ne sont g en eralement pas uniques et peuvent avoir des dimensions diff erentes.

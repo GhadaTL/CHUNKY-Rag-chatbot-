@@ -1,0 +1,1 @@
+eigenvalues of q(d) the (unsorted) eigenvalues of q(d) are (cid 18) (cid 19) 2 k    p( k) 2 2cos , (3.2.14) k d with corresponding eigenvectors v given by (3.2.13), k  0, 1, 2, ..., k d 1. corresponding to each eigenvalue   , there is the complex eigenvector v .

@@ -1,0 +1,1 @@
+then z t   (cid 112) u/d is a t-distribution with degree d. in the previous section, we normalized a sample mean by subtracting the   mean   and dividing by the standard error  / n. since now we don t know  , it is reasonable to divide by the sample standard error, obtaining   x       x     n    n  .

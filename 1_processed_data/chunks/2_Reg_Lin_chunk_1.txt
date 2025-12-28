@@ -1,0 +1,1 @@
+page 11 descente de gradient   initialiser - r p ter jusqu   la convergence -              ( ),      0,   ,            la mise   jour des   se fait simultan ment pour tout     0,   ,       le param tre s appelle le taux d apprentissage et en g n ral, on le prend assez petit     0.05 (par exemple   ) machine learning avec python. bassem ben hamed.

@@ -1,0 +1,1 @@
+3 a graph g  is a subgraph of a graph g if every node of g  is a node of g, and every edge of g  is an edge of g. for example, a triangle in g is a graph triangle that is a subgraph of g. below we see the graph k in figure 3.16 6 contains twenty triangles. fig. 3.17 thetrianglek3 c3.

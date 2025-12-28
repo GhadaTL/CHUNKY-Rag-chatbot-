@@ -1,0 +1,1 @@
+then ax   aa+b   pb is the projection of b onto the column space of a. if the columns of a are v , v , ..., v , and x   1 2 d (t ,t ,...,t ), then by matrix-vector multiplication, 1 2 d pb t v +t v +   +t v . 1 1 2 2 d d since the reduced vector x consists of the coefficients when writing pb as a linearcombinationofthecolumnsofa,thisshowsa+bisthereducedvector.

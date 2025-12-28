@@ -1,0 +1,1 @@
+we conclude the column rank of a equals 2. if the columns of a are v , v , ..., v , and x (t ,t ,...,t ) is a vector, 1 2 d 1 2 d then by definition of matrix-vector multiplication, ax t v +t v +   +t v . 1 1 2 2 d d by (2.4.3), column space and ax b thecolumnspaceofamatrixaconsistsofallvectorsoftheformax. a vector b is in the column space of a when ax b has a solution.

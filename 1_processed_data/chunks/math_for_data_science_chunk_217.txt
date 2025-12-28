@@ -1,0 +1,1 @@
+for example, in two di- mensions, the function f(x)   f(x ,x )   x2 +x2/4 is convex because its 1 2 1 2 graph is the paraboloid in figure 4.21. if the inequality is strict for 0 t 1, then f(x) is strictly convex, f((1 t)x +tx ) (1 t)f(x )+tf(x ), for 0 t 1.

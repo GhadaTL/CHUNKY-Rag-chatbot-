@@ -1,0 +1,1 @@
+assume the means are given as a list of length k, means     means 0 , means 1 , ...   and each cluster is a list of points (so clusters is a list of lists) clusters     clusters 0 , clusters 1 , ...   such that n    sum(  len(cluster) for cluster in clusters  ) given a point x, we first select the mean closest to x  200 chapter3.

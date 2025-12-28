@@ -1,0 +1,1 @@
+insert a   x    k and b   x to get n 2 (cid 88) msd(x) msd( )+ (x   ) (  x)+   x 2. n k k 1 now the middle term vanishes n (cid 32)(cid 32) n (cid 33) (cid 33) 2 (cid 88) 2 (cid 88) (x   ) (  x)  x  n   (  x) n k n k k 1 k 1  2(   ) (  x) 0, so we have msd(x) msd( )+ x   2, which is clearly  msd( ), deriving the above result.

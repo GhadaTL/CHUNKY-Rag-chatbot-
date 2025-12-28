@@ -1,0 +1,1 @@
+(15) i i i i 1 puisque les vecteurs de support se trouvent sur les hyperplans marginaux, pour tout vecteur de support x , on a   w  x +b   y , et ainsi, b peut i i i  etre obtenu via   m (cid 88) b   y     y (x  x ).

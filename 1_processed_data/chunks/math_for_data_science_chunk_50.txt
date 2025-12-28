@@ -1,0 +1,1 @@
+if the rows of a have the same dimension as that of v, we can take the dot product of each row of a with v, obtaining the matrix-vector product av  av is the vector whose features are the dot products of the rows of a with v. in other words, dot(a,v)    array(  dot(row,v) for row in a  ) a v    matrix(  a.row(i)   v for i in range(a.rows)  ) both return true.

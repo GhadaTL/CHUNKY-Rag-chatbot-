@@ -1,0 +1,1 @@
+using 1/    0, since the k-th term approaches 1/k , and since the number of terms increases with n, we obtain the second formula   (cid 18) (cid 19)(cid 18) (cid 19) (cid 18) (cid 19)   (cid 88) 1 1 2 k 1 (cid 88) 1 e 1+1+ 1  1  ... 1    .

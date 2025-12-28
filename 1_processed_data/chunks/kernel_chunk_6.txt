@@ -1,0 +1,1 @@
+k est spsd si elle est sym etrique et que l une des deux conditions  equivalentes suivantes est v erifi ee   les valeurs propres de k sont non n egatives  pour tout vecteur colonne c   (c ,...,c )    rm 1, on a 1 m m (cid 88) c kc   c c k(x ,x )   0.

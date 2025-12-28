@@ -1,0 +1,675 @@
+Machines `a vecteurs de support
+Bassem Ben Hamed
+EcoleNationaled’ElectroniqueetdesT´el´ecommunicationsdeSfax
+Auditoire : 2 IDSD
+A.U. 2025/2026
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 1/50
+Table des mati`eres
+1 Classification lin´eaire
+2 Cas s´eparable
+3 Cas non s´eparable
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 2/50
+Introduction
+On introduit d’abord l’algorithme pour les ensembles de donn´ees
+s´eparables,
+puis on pr´esente sa version g´en´erale pour les ensembles non
+s´eparables,
+et enfin on fournit une base th´eorique des SVMs bas´ee sur la notion
+de marge.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 3/50
+Table des mati`eres
+1 Classification lin´eaire
+2 Cas s´eparable
+3 Cas non s´eparable
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 4/50
+Probl`eme de Classification Lin´eaire
+Soit X ⊂ RN l’espace d’entr´ee avec N ≥ 1 et Y = {−1,+1} l’espace de
+sortie. Soit f : X → Y la fonction cible.
+Le probl`eme de classification binaire consiste `a trouver une hypoth`ese
+h ∈ H qui minimise l’erreur de g´en´eralisation :
+R (h) = P[h(x) ̸= f(x)] (1)
+D
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 5/50
+Ensemble d’Apprentissage
+L’apprenant re¸coit un ´echantillon S de taille m, tir´e i.i.d. de X selon une
+distribution inconnue D :
+S = {(x ,y ),...,(x ,y )} ∈ (X ×Y)m
+1 1 m m
+avec y = f(x ) pour tout i ∈ [m].
+i i
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 6/50
+Ensemble d’Hypoth`eses
+Diff´erents ensembles d’hypoth`eses H peuvent ˆetre s´electionn´es pour cette
+tˆache. Un ensemble naturel d’hypoth`eses avec une complexit´e
+relativement faible est celui des classificateurs lin´eaires, ou hyperplans,
+d´efinis comme suit :
+H = {x (cid:55)→ sign(w ·x +b) : w ∈ RN,b ∈ R}. (2)
+Le probl`eme d’apprentissage est alors appel´e probl`eme de classification
+lin´eaire.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 7/50
+Hyperplans
+L’´equation g´en´erale d’un hyperplan dans RN est donn´ee par :
+w ·x +b = 0, ou` w ∈ RN est un vecteur non nul normal `a l’hyperplan et
+b ∈ R est un scalaire. Une hypoth`ese de la forme x (cid:55)→ sign(w ·x +b)
+´etiquette positivement tous les points d’un cˆot´e de l’hyperplan et
+n´egativement tous les autres.
+Figure: Deux hyperplans de s´eparation possibles. La figure de droite montre un
+hyperplan qui maximise la marge.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 8/50
+Table des mati`eres
+1 Classification lin´eaire
+2 Cas s´eparable
+3 Cas non s´eparable
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 9/50
+Hyperplans S´eparateurs
+On suppose que l’´echantillon d’entraˆınement S est lin´eairement s´eparable,
+c’est-`a-dire qu’il existe un hyperplan qui s´epare parfaitement les points
+positifs et n´egatifs, comme illustr´e dans la figure p´er´ecedente.
+Cela signifie qu’il existe (w,b) ∈ (RN \{0})×R tel que :
+∀i ∈ [m], y (w ·x +b) ≥ 0. (3)
+i i
+Toutefois, il existe une infinit´e d’hyperplans s´eparateurs. Lequel un
+algorithme d’apprentissage devrait-il choisir ?
+La solution du SVM repose sur la notion de marge g´eom´etrique.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 10/50
+Marge G´eom´etrique
+Definition
+La marge g´eom´etrique ρ (x) d’un classificateur lin´eaire h : x (cid:55)→ w ·x +b
+h
+en un point x est sa distance euclidienne `a l’hyperplan w ·x +b = 0 :
+|w ·x +b|
+ρ (x) = . (4)
+h
+∥w∥
+2
+La marge g´eom´etrique ρ d’un classificateur lin´eaire h pour un ´echantillon
+h
+S = (x ,...,x ) est la plus petite marge g´eom´etrique parmi tous les
+1 m
+points de l’´echantillon :
+ρ = min ρ (x ),
+h h i
+i∈[m]
+c’est-`a-dire la distance de l’hyperplan d´efinissant h aux points les plus
+proches de l’´echantillon.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 11/50
+Hyperplan `a Marge Maximale
+Un point de test est correctement class´e par un hyperplan s´eparateur
+de marge ρ tant qu’il reste `a une distance inf´erieure ou ´egale `a ρ des
+´echantillons d’entraˆınement partageant le mˆeme label.
+Pour l’hyperplan SVM, ρ est maximal, garantissant ainsi la meilleure
+s´eparation possible.
+Figure: Illustration de la marge g´eom´etrique d’un point x dans le cas ou` w ·x >0
+et b >0
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 12/50
+Probl`eme d’Optimisation Primal
+Les ´equations et le probl`eme d’optimisation qui d´efinissent la solution
+SVM :
+|w ·x +b| y (w ·x +b)
+i i i
+ρ = max min = max min . (5)
+w,b i∈[m] ∥w∥ w,b i∈[m] ∥w∥
+En effet, puisque l’´echantillon est lin´eairement s´eparable, on peut imposer
+la contrainte : ∀i ∈ [m], y (w ·x +b) ≥ 0.
+i i
+En normalisant de sorte que min y (w ·x +b) = 1, on obtient :
+i∈[m] i i
+1 1
+ρ = max = max (6)
+w,b:min
+i∈[m]
+yi(w·xi+b)=1 ∥w∥ w,b:∀i∈[m],yi(w·xi+b)≥1 ∥w∥
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 13/50
+Hyperplans Marginaux
+Hyperplan `a marge maximale et les hyperplans marginaux
+Ce sont les hyperplans parall`eles `a l’hyperplan s´eparateur, passant par
+les points les plus proches des classes positives et n´egatives.
+Puisqu’ils sont parall`eles `a l’hyperplan s´eparateur, ils poss`edent le
+mˆeme vecteur normal w.
+Comme |w ·x +b| = 1 pour les points les plus proches, leurs
+´equations sont : w ·x +b = ±1.
+Figure: Solution de l’hyperplan de marge maximale de (6). Les hyperplans
+marginaux sont repr´esent´es par des lignes pointill´ees Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 14/50
+Probl`eme d’Optimisation Convexe
+Objectif : Maximiser 1 ´equivalent `a minimiser 1∥w∥2
+∥w∥ 2
+Formulation :
+1
+min ∥w∥2 (7)
+w,b 2
+Sous contraintes : y (w ·x +b) ≥ 1, ∀i ∈ [m]
+i i
+Propri´et´es :
+La fonction objectif F :w (cid:55)→ 1∥w∥2 est infiniment diff´erentiable
+2
+Gradient : ∇F(w)=w
+Hessienne : ∇2F(w)=I (matrice identit´e)
+Les valeurs propres de l’Hessienne sont strictement positives
+(∇2F(w)≻0)
+Par cons´equent, F est strictement convexe
+Contraintes : D´efinies par des fonctions affines :
+g (w,b) = 1−y (w ·x +b)
+i i i
+Conclusion : Le probl`eme d’optimisation admet une solution unique
+(propri´et´e non partag´ee par tous les algorithmes)
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 15/50
+Vecteurs de Support
+Retour sur le probl`eme d’optimisation (7)
+Les contraintes sont affines et donc qualifi´ees.
+La fonction objectif ainsi que les contraintes affines sont convexes et
+diff´erentiables.
+Conditions n´ecessaires :
+Les conditions de Karush-Kuhn-Tucker (KKT) s’appliquent `a
+l’optimum.
+Ces conditions sont fondamentales pour analyser l’algorithme.
+Objectif :
+D´emontrer plusieurs propri´et´es cruciales de l’algorithme.
+D´eriver le probl`eme d’optimisation dual associ´e aux SVMs.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 16/50
+Rappel : Th´eor`eme KKT (Contexte)
+E´tend les multiplicateurs de Lagrange aux probl`emes avec contraintes
+d’in´egalit´e.
+Utilis´e en optimisation non lin´eaire sous contraintes.
+Fondamental en math´ematiques de l’optimisation.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 17/50
+Rappel : Th´eor`eme KKT (Probl`eme d’optimisation)
+Minimisation d’une fonction sous contraintes :
+min f(x)
+x∈Rn
+Sous les contraintes :
+g (x) ≤ 0, i = 1,...,m
+i
+h (x) = 0, j = 1,...,p
+j
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 18/50
+Rappel : Th´eor`eme KKT (Conditions KKT)
+Un point x∗ est optimal si les conditions suivantes sont remplies :
+1 Stationnarit´e :
+m p
+(cid:88) (cid:88)
+∇f(x∗)+ λ ∇g (x∗)+ µ ∇h (x∗) = 0
+i i j j
+i=1 j=1
+2 Primalit´e :
+g (x∗) ≤ 0, h (x∗) = 0
+i j
+3 Compl´ementarit´e (Slackness) :
+λ g (x∗) = 0, ∀i
+i i
+4 Dualit´e :
+λ ≥ 0, ∀i
+i
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 19/50
+Rappel : Th´eor`eme KKT (Interpr´etation G´eom´etrique)
+Les conditions KKT garantissent :
+Une solution stationnaire respectant les contraintes.
+Une relation entre la fonction objectif et les contraintes via les
+multiplicateurs.
+L’activation ou non des contraintes d’in´egalit´e.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 20/50
+Variables de Lagrange et Lagrangien
+Variables de Lagrange α ≥ 0, i ∈ [m], associ´ees aux m contraintes et
+i
+notons α le vecteur (α ,...,α )⊤.
+1 m
+Le Lagrangien peut alors ˆetre d´efini pour tout w ∈ RN, b ∈ R, et α ∈ Rm
+par :
+m
+1 (cid:88)
+L(w,b,α) = ∥w∥2− α [y (w ·x +b)−1] (8)
+i i i
+2
+i=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 21/50
+Conditions de Karush-Kuhn-Tucker (KKT)
+Les conditions KKT sont obtenues en posant le gradient du Lagrangien
+par rapport aux variables primitives w et b ´egal `a z´ero et en ´ecrivant les
+conditions de compl´ementarit´e :
+m
+(cid:88)
+∇ L = 0 ⇒ w = α y x (9)
+w i i i
+i=1
+m
+(cid:88)
+∇ L = 0 ⇒ α y = 0 (10)
+b i i
+i=1
+∀i, α [y (w ·x +b)−1] = 0 ⇒ α = 0 ou y (w ·x +b) = 1
+i i i i i i
+(11)
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 22/50
+Roˆle des Vecteurs de Support (1)
+Par l’´equation (9), le vecteur de poids w `a la solution du probl`eme SVM
+est une combinaison lin´eaire des vecteurs d’apprentissage x ,...,x .
+1 m
+Un vecteur x apparaˆıt dans cette combinaison si et seulement si
+i
+α ̸= 0.
+i
+Ces vecteurs sont appel´es vecteurs de support.
+Par les conditions de compl´ementarit´e (11), si α ̸= 0, alors
+i
+y (w ·x +b) = 1.
+i i
+Ainsi, les vecteurs de support se trouvent sur les hyperplans
+marginaux : w ·x +b = ±1.
+i
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 23/50
+Roˆle des Vecteurs de Support (2)
+Les vecteurs de support d´efinissent enti`erement l’hyperplan `a
+maximum de marge, justifiant ainsi le nom de l’algorithme.
+Les vecteurs qui ne se trouvent pas sur les hyperplans marginaux
+n’affectent pas la d´efinition de ces hyperplans.
+Bien que la solution w soit unique, les vecteurs de support ne le sont
+pas.
+En dimension N, N +1 points suffisent pour d´efinir un hyperplan.
+Ainsi, lorsque plus de N +1 points se trouvent sur un hyperplan
+marginal, plusieurs choix sont possibles pour les N +1 vecteurs de
+support.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 24/50
+Probl`eme dual
+Pour d´eriver la forme duale du probl`eme d’optimisation (7), on substitue la
+d´efinition de w en fonction des variables duales (9) dans le Lagrangien et
+on appliquons la contrainte (10) . On obtient
+m m m m
+1 (cid:88) (cid:88) (cid:88) (cid:88)
+L = ∥ α y x ∥2− α α y y (x ·x )− α y b+ α (12)
+i i i i j i j i j i i i
+2
+i=1 i,j=1 i=1 i=1
+Ainsi
+m m
+(cid:88) 1 (cid:88)
+L = α − α α y y (x ·x ) (13)
+i i j i j i j
+2
+i=1 i,j=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 25/50
+Formulation duale
+Probl`eme d’optimisation dual dans le cas s´eparable :
+m m
+(cid:88) 1 (cid:88)
+max α − α α y y (x ·x )
+i i j i j i j
+α 2
+i=1 i,j=1
+(14)
+m
+(cid:88)
+Sous contraintes : α ≥ 0 et α y = 0, ∀i ∈ [m].
+i i i
+i=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 26/50
+Propri´et´es de la Fonction Objectif et Probl`eme
+d’Optimisation
+La fonction objectif G : α (cid:55)→ (cid:80)m α − 1 (cid:80)m α α y y (x ·x ) est
+i=1 i 2 i,j=1 i j i j i j
+infiniment diff´erentiable.
+Son Hessien est donn´e par ∇2G = −A, avec A = y x ·y x .
+i i j j
+A est la matrice de Gram associ´ee aux vecteurs y x ,...,y x et est
+1 1 m m
+donc positive semi-d´efinit.
+Cela montre que ∇2G ≤ 0 et que G est une fonction concave.
+Les contraintes ´etant affines et convexes, le probl`eme de maximisation
+(14) est un probl`eme d’optimisation convexe.
+Puisque G est une fonction quadratique de α, ce probl`eme
+d’optimisation dual est ´egalement un probl`eme de programmation
+quadratique (QP).
+Tant pour le cas primal que dual, des solveurs QP g´en´eraux et
+sp´ecialis´es peuvent ˆetre utilis´es pour obtenir la solution.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 27/50
+´
+Equivalence des Probl`emes Primal et Dual
+Les probl`emes primal et dual sont ´equivalents, c’est-`a-dire que la solution
+α du probl`eme dual (14) peut ˆetre utilis´ee directement pour d´eterminer
+l’hypoth`ese retourn´ee par les SVMs, en utilisant l’´equation (9) :
+(cid:32) m (cid:33)
+(cid:88)
+h(x) = sgn(w ·x +b) = sgn α y (x ·x)+b . (15)
+i i i
+i=1
+Puisque les vecteurs de support se trouvent sur les hyperplans marginaux,
+pour tout vecteur de support x , on a : w ·x +b = y , et ainsi, b peut
+i i i
+ˆetre obtenu via :
+m
+(cid:88)
+b = y − α y (x ·x ). (16)
+i j j j i
+j=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 28/50
+Propri´et´es des SVMs
+Le probl`eme d’optimisation dual (14) et les expressions (15) et (16)
+r´ev`elent une propri´et´e importante des SVMs :
+La solution de l’hypoth`ese d´epend uniquement des produits scalaires
+entre les vecteurs et non des vecteurs eux-mˆemes.
+Cette observation est cl´e, et son importance est cruciale pour les m´ethodes
+de noyau.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 29/50
+Expression du Marge G´eom´etrique
+L’´equation (16) peut maintenant ˆetre utilis´ee pour d´eriver une expression
+simple du marge g´eom´etrique ρ en termes de α.
+En utilisant (16), qui est valide pour tout i avec α > 0, et en multipliant
+i
+les deux coˆt´es par α y , on obtient :
+i i
+m m m
+(cid:88) (cid:88) (cid:88)
+α y b = α y2− α α y y (x ·x ) (17)
+i i i i i j i j i j
+i=1 i=1 i=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 30/50
+Relation avec la Marge
+En utilisant le fait que y2 = 1 avec l’´equation (9), on obtient :
+i
+m
+(cid:88)
+0 = α −∥w∥2 (18)
+i
+i=1
+En notant que α > 0, on obtient l’expression suivante du marge ρ en
+i
+termes de norme L de α :
+1
+1 1 1
+ρ2 = = = (19)
+∥w∥2 (cid:80)m α ∥α∥
+2 i=1 i 1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 31/50
+Table des mati`eres
+1 Classification lin´eaire
+2 Cas s´eparable
+3 Cas non s´eparable
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 32/50
+Cas Non-S´eparable
+Probl`eme : Dans la plupart des cas pratiques, les donn´ees d’entraˆınement
+ne sont pas lin´eairement s´eparables.
+Pour tout hyperplan w ·x +b = 0, il existe x ∈ S tel que :
+i
+y (w ·x +b) ≱ 1. (20)
+i i
+Les contraintes du cas lin´eairement s´eparable ne peuvent pas toutes
+ˆetre satisfaites simultan´ement.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 33/50
+Relaxation des Contraintes
+Solution : Une version relax´ee des contraintes peut ˆetre impos´ee :
+Introduction des variables de relaxation ξ ≥ 0.
+i
+Pour chaque i ∈ [m], la contrainte devient :
+y (w ·x +b) ≥ 1−ξ . (21)
+i i i
+Permet une meilleure gestion des erreurs de classification.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 34/50
+Les Variables de Relaxation
+Definition
+Les variables ξ sont appel´ees variables de relaxation et sont utilis´ees pour
+i
+assouplir les contraintes d’optimisation.
+ξ mesure la distance par laquelle x viole l’in´egalit´e y (w ·x +b) ≥ 1.
+i i i i
+Un vecteur x avec ξ > 0 est consid´er´e comme un outlier.
+i i
+Si 0 < y (w ·x +b) < 1, x est bien class´e mais reste un outlier.
+i i i
+Figure: Hyperplan de s´eparation avec le point x mal class´e et le point x
+i j
+correctement class´e, mais avec une marge inf´erieure `a 1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 35/50
+Choix de l’Hyperplan
+Probl`eme d’optimisation :
+Deux objectifs contradictoires :
+1 Minimiser l’erreur empirique en r´eduisant la somme des ξ i :
+m m
+(cid:88) (cid:88)
+ξ, ou plus g´en´eralement ξp pour un p ≥1.
+i i
+i=1 i=1
+2 Maximiser la marge ρ= 1 .
+∥w∥
+Un compromis est n´ecessaire :
+Un hyperplan avec une marge plus large favorise une meilleure
+g´en´eralisation.
+Cependant, une marge trop grande peut engendrer plus d’outliers,
+augmentant ainsi les valeurs des ξ.
+i
+L’optimisation repose donc sur un ´equilibre entre minimisation des
+erreurs et maximisation de la marge.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 36/50
+Probl`eme d’Optimisation Primal
+Formulation math´ematique du SVM non-s´eparable :
+m
+min 1 ∥w∥2+C (cid:88) ξp (22)
+w,b,ξ 2 i
+i=1
+sous les contraintes :
+y (w ·x +b) ≥ 1−ξ , ξ ≥ 0, ∀i ∈ [m].
+i i i i
+C ≥ 0 contrˆole le compromis entre la maximisation de la marge et la
+p´enalit´e des erreurs.
+Typiquement, C est d´etermin´e via validation crois´ee.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 37/50
+Convexit´e du Probl`eme d’Optimisation
+Comme dans le cas s´eparable, le probl`eme (22) est une optimisation
+convexe :
+Les contraintes sont affines, donc convexes.
+La fonction objectif est convexe pour tout p ≥1.
+La norme ∥ξ∥ = (cid:80)m ξp est convexe.
+p i=1 i
+Diff´erentes valeurs de p influencent la p´enalisation des erreurs :
+p =1 : perte hinge (hinge loss).
+p =2 : perte hinge quadratique (quadratic hinge loss).
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 38/50
+Perte Hinge (Hinge Loss)
+D´efinition : La perte hinge est une fonction de perte utilis´ee pour
+l’entraˆınement des SVMs.
+L (y,f(x)) = max(0,1−yf(x))
+hinge
+y ∈ {−1,1} : label r´eel.
+f(x) = w ·x +b : pr´ediction du mod`ele.
+Interpr´etation :
+Si yf(x) ≥ 1, la classification est correcte, la perte est nulle.
+Si 0 ≤ yf(x) < 1, la classification est correcte mais proche de la
+fronti`ere, une p´enalit´e est appliqu´ee.
+Si yf(x) < 0, la classification est incorrecte, et la perte augmente
+lin´eairement.
+Avantage : La perte hinge favorise une classification avec une marge
+large, am´eliorant ainsi la g´en´eralisation.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 39/50
+Fonctions de Perte pour SVM
+Les pertes hinge et hinge quadratique sont des bornes convexes de la
+perte z´ero-un.
+Elles sont adapt´ees `a l’optimisation.
+La perte hinge (p = 1) est la plus utilis´ee en pratique.
+Figure: La perte de hinge et la perte de hinge quadratique fournissent toutes deux
+des limites sup´erieures convexes `a la perte binaire z´ero-un.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 40/50
+Vecteurs de Support et Conditions KKT
+Propri´et´es :
+Comme dans le cas s´eparable, les contraintes sont affines.
+La fonction objectif ainsi que les contraintes affines sont convexes et
+diff´erentiables.
+On peut appliquer les conditions KKT `a l’optimum.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 41/50
+Introduction des Variables de Lagrange
+D´efinition : On introduit les variables de Lagrange :
+α ≥ 0, i ∈ [m], associ´ees aux m premi`eres contraintes.
+i
+µ ≥ 0, i ∈ [m], associ´ees aux contraintes de non-n´egativit´e des
+i
+variables de relaxation.
+Notations :
+α=(α ,...,α )T.
+1 m
+µ=(µ ,...,µ )T.
+1 m
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 42/50
+Lagrangien du Probl`eme SVM
+Formulation du Lagrangien :
+m m m
+1 (cid:88) (cid:88) (cid:88)
+L(w,b,ξ,α,µ) = ∥w∥2+C ξ − α [y (w·x +b)−1+ξ ]− µ ξ .
+i i i i i i i
+2
+i=1 i=1 i=1
+(23)
+Cette formulation permet d’analyser l’algorithme et de d´emontrer ses
+propri´et´es essentielles.
+Elle conduit `a la formulation du probl`eme dual d’optimisation des
+SVMs.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 43/50
+Les conditions KKT sont obtenues en annulant le gradient du Lagrangien
+par rapport aux variables primales w, b et ξ , et en ´ecrivant les conditions
+i
+de compl´ementarit´e.
+m m
+(cid:88) (cid:88)
+∇ L = w − α y x = 0 =⇒ w = α y x (24)
+w i i i i i i
+i=1 i=1
+m m
+(cid:88) (cid:88)
+∇ L = − α y = 0 =⇒ α y = 0 (25)
+b i i i i
+i=1 i=1
+∇ L = C −α −µ = 0 =⇒ α +µ = C (26)
+ξi i i i i
+∀i,α [y (w ·x +b)−1+ξ ] = 0 =⇒ α = 0∨y (w ·x +b) = 1−ξ
+i i i i i i i i
+(27)
+∀i,µ ξ = 0 =⇒ µ = 0∨ξ = 0 (28)
+i i i i
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 44/50
+Vecteurs de Support dans le Cas Non S´eparable
+Definition
+Le vecteur de poids w `a la solution du probl`eme SVM est une
+combinaison lin´eaire des vecteurs d’entraˆınement x ,...,x .
+1 m
+Un vecteur x apparaˆıt si et seulement si α ̸= 0.
+i i
+Ces vecteurs sont appel´es vecteurs de support.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 45/50
+Types de Vecteurs de Support
+Deux cat´egories de vecteurs de support :
+Si ξ = 0, alors y (w ·x +b) = 1 et x se trouve sur un hyperplan
+i i i i
+marginal (comme dans le cas s´eparable).
+Si ξ ̸= 0, alors x est un outlier et v´erifie α = C.
+i i i
+Remarque : Bien que le vecteur de poids w soit unique, les vecteurs de
+support ne le sont pas n´ecessairement.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 46/50
+Forme Duale du Probl`eme d’Optimisation
+D´erivation de la Forme Duale :
+On remplace la d´efinition de w en termes des variables duales (24)
+dans le Lagrangien.
+On applique ensuite la contrainte donn´ee par l’´equation (25).
+Cela permet d’obtenir la formulation duale du probl`eme
+d’optimisation contraint (22).
+(cid:13)
+m
+(cid:13)2
+m m m
+1 (cid:13)(cid:88) (cid:13) (cid:88) (cid:88) (cid:88)
+L = (cid:13) α y x (cid:13) − α α y y (x ·x )− α y b+ α (29)
+2 (cid:13) i i i(cid:13) i j i j i j i i i
+(cid:13) (cid:13)
+i=1 i,j=1 i=1 i=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 47/50
+Probl`eme d’Optimisation Dual des SVMs
+Objectif : Maximiser la fonction suivante :
+m m m
+(cid:88) 1 (cid:88)(cid:88)
+L = α − α α y y (x ·x ) (30)
+i i j i j i j
+2
+i=1 i=1 j=1
+Sous contraintes :
+0 ≤ α ≤ C pour tout i ∈ [m].
+i
+(cid:80)m
+α y = 0.
+i=1 i i
+Diff´erence avec le cas s´eparable : La contrainte suppl´ementaire α ≤ C
+i
+permet de g´erer les erreurs de classification.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 48/50
+Hypoth`ese de Classification du SVM
+D´etermination de l’hypoth`ese :
+La solution du probl`eme dual permet de d´eterminer l’hypoth`ese
+retourn´ee par le SVM :
+(cid:32) m (cid:33)
+(cid:88)
+h(x) = sgn α y (x ·x)+b
+i i i
+i=1
+b peut ˆetre obtenu `a partir de n’importe quel vecteur de support x
+i
+situ´e sur un hyperplan marginal, c’est-`a-dire v´erifiant 0 < α < C :
+i
+m
+(cid:88)
+b = y − α y (x ·x )
+i j j j i
+j=1
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 49/50
+Propri´et´e Cl´e des SVMs
+Importance des Produits Scalaires :
+Comme dans le cas s´eparable, la solution du probl`eme dual et les
+expressions de h(x) et b montrent une propri´et´e essentielle :
+L’hypoth`ese finale d´epend uniquement des produits scalaires entre les
+vecteurs et non des vecteurs eux-mˆemes.
+Cette propri´et´e est fondamentale pour l’utilisation des noyaux en
+SVM.
+Auditoire:2IDSD A.U.2025/2026
+BassemBenHamed (ENET’Com) Machines`avecteursdesupport 50/50

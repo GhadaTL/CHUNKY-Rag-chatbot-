@@ -1,0 +1,1 @@
+(11) i i i i 1 avec   m (cid 88) b   y     y k(x ,x ), pour tout x tel que 0       c. i j j j i i i j 1 conclusion   l utilisation des noyaux permet d  etendre les svms  a des espaces de grande ou infinie dimension sans calculer explicitement les transformations des donn ees. le choix du noyau est crucial pour la performance du mod ele.

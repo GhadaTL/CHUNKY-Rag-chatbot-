@@ -1,0 +1,475 @@
+Année Universitaire 2025-2026
+Auditoire : 2 IDSD
+Cours : Machine Learning
+Régression
+Linéaire
+Bassem Ben Hamed
+Prof. des Univ. à l’ENET’Com
+Département Math. & BI
+Machine Learning avec Python. Bassem Ben Hamed. Page 1
+Régression
+Etant donné :
+(1) (𝑛) (𝑖) 𝑑
+𝐗 = 𝑥 , … , 𝑥 𝑥 ∈ ℝ
+Un jeu de données ou chaque
+-
+(1) (𝑛) (𝑖)
+𝐲 = 𝑦 , … , 𝑦 𝑦 ∈ ℝ
+Correspondant aux labels ou
+-
+Machine Learning avec Python. Bassem Ben Hamed. Page 2
+Jeu de données sur le cancer de la prostate
+97 observations divisées en 67 pour l’entraînement et 30 pour le test.
+-
+8 caractéristiques (features) réparties en 6 continues (4 parmi eux transformées
+-
+logarithmiquement), 1 binaire et 1 ordinale.
+Cible continue (Ipsa : log(Niveau d'antigène spécifique de la prostate)).
+-
+Le modèle linéaire adapté aux données sur le cancer de la prostate. Le Z score est
+le Coefficient divisé par son écart type d’erreur. Un Z score supérieur à 2 en
+valeur absolue est sensiblement non nul au niveau p = 0,05.
+Machine Learning avec Python. Bassem Ben Hamed. Page 3
+Régression linéaire
+Hypothèse :
+𝑑
+𝑦 = 𝜃 + 𝜃 𝑥 + 𝜃 𝑥 + ⋯ + 𝜃 𝑥 = ∑ 𝜃 𝑥 : = ℎ (𝑥).
+0 1 1 2 2 𝑑 𝑑 𝑗 𝑗 𝜃
+𝑗=0
+𝜃 = 𝜃 , 𝜃 , … , 𝜃 𝑥 = 𝑥 , 𝑥 , … , 𝑥 𝑥 = 1
+(On note , et on pose que )
+0 1 𝑑 0 1 𝑑 0
+Ajuster le modèle en minimisant la somme des erreurs au carré.
+Méthode des moindres carrés.
+La ligne ajustée est utilisée comme
+prédicteur.
+Machine Learning avec Python. Bassem Ben Hamed. Page 4
+Moindres carrés et Régression linéaire
+Fonction coût
+1 𝑛
+2
+(𝑖) (𝑖)
+𝐽 𝜃 = ∑ ℎ 𝑥 − 𝑦
+𝜃
+2𝑛
+𝑖=1
+Ajuster en résolvant
+𝑚𝑖𝑛𝐽(𝜃)
+𝜃
+Machine Learning avec Python. Bassem Ben Hamed. Page 5
+Intuition de la fonction coût
+1 𝑛
+2
+(𝑖) (𝑖)
+𝐽 𝜃 = ∑ ℎ 𝑥 − 𝑦
+𝜃
+2𝑛
+𝑖=1
+𝐽() 𝑥 ∈ ℝ 𝜃 = 𝜃 , 𝜃 : = 0, 𝜃 .
+Pour un aperçu de , on suppose que , ainsi
+0 1 1
+Machine Learning avec Python. Bassem Ben Hamed. Page 6
+Intuition de la fonction coût
+Machine Learning avec Python. Bassem Ben Hamed. Page 7
+Intuition de la fonction coût
+Machine Learning avec Python. Bassem Ben Hamed. Page 8
+Intuition de la fonction coût
+Machine Learning avec Python. Bassem Ben Hamed. Page 9
+Intuition de la fonction coût
+Machine Learning avec Python. Bassem Ben Hamed. Page 10
+Procédure basique de recherche
+𝜃
+Choisir une valeur initiale .
+-
+𝐽(𝜃) 𝜃
+Afin de minimiser , choisir une autre valeur de jusqu’à atteindre le
+-
+minimum.
+𝐽()
+Comme la fonction est convexe, on ne se soucie pas des minimums locaux.
+Machine Learning avec Python. Bassem Ben Hamed. Page 11
+Descente de gradient
+𝜃
+Initialiser
+-
+Répéter jusqu’à la convergence
+-
+𝜕
+𝜃 ← 𝜃 − 𝛼 𝐽(𝜃), ∀𝑗 = 0, … , 𝑑
+𝑗 𝑗
+𝜕𝜃
+𝑗
+La mise à jour des 𝜃 se fait simultanément pour tout 𝑗 = 0, … , 𝑑
+𝑗
+𝛼
+Le paramètre s’appelle le
+taux d’apprentissage et en
+général, on le prend assez petit
+𝛼 = 0.05
+(par exemple : )
+Machine Learning avec Python. Bassem Ben Hamed. Page 12
+Descente de gradient
+Pour la régression linéaire
+𝜕 𝜕 1 𝑛
+2
+(𝑖) (𝑖)
+𝐽 𝜃 = ∑ ℎ 𝑥 − 𝑦
+𝜃
+𝜕𝜃 𝜕𝜃 2𝑛
+𝑗 𝑗 𝑖=1
+2
+𝜕 1 𝑛 𝑑
+(𝑖)
+(𝑖)
+= ∑ ∑ 𝜃 𝑥 − 𝑦
+𝑘 𝑘
+𝜕𝜃 2𝑛
+𝑗 𝑖=1 𝑘=0
+1 𝑛 𝑑 𝜕 𝑑
+(𝑖) (𝑖)
+(𝑖) (𝑖)
+= ∑ ∑ 𝜃 𝑥 − 𝑦 × ∑ 𝜃 𝑥 − 𝑦
+𝑘 𝑘 𝑘 𝑘
+𝑛 𝜕𝜃
+𝑖=1 𝑘=0 𝑗 𝑘=0
+1 𝑛 𝑑
+(𝑖) (𝑖)
+(𝑖)
+= ∑ ∑ 𝜃 𝑥 − 𝑦 𝑥
+𝑘 𝑘 𝑗
+𝑛
+𝑖=1 𝑘=0
+Machine Learning avec Python. Bassem Ben Hamed. Page 13
+Descente de gradient
+𝜃
+Initialiser
+-
+Répéter jusqu’à la convergence
+-
+1 𝑛
+(𝑖)
+(𝑖) (𝑖)
+𝜃 ← 𝜃 − 𝛼 ∑ ℎ 𝑥 − 𝑦 𝑥 , ∀𝑗 = 0, … , 𝑑
+𝑗 𝑗 𝜃
+𝑗
+𝑛
+𝑖=1
+Pour obtenir une mise à jour simultanée
+-
+(𝑖)
+ℎ 𝑥
+Commencer par calculer à chaque itération de
+*
+𝜃
+l’algorithme
+Utilisé cette valeur stockée dans la boucle de l'étape de mise à jour
+*
+∥ 𝜃 − 𝜃 ∥ < 𝜀
+- Convergence atteinte lorsque new old , pour un
+2
+𝜀
+certain suffisamment petit
+Machine Learning avec Python. Bassem Ben Hamed. Page 14
+Descente de gradient
+Machine Learning avec Python. Bassem Ben Hamed. Page 15
+𝛼
+Choisir la valeur de
+Pour voir si la descente du gradient fonctionne, il est recommandé d’afficher la valeur
+𝐽(𝜃) 𝛼
+de à chaque itération. La valeur devrait diminuer, si ce n’est pas le cas, ajuster .
+Machine Learning avec Python. Bassem Ben Hamed. Page 16
+Etendre la régression linéaire
+Les entrées (features) 𝑥 d’une régression linéaire peuvent être :
+Entrées quantitatives originales
+-
+𝑥 ↦
+Transformations des entrées quantitatives, exemples :
+-
+2
+log(𝑥), exp(𝑥), 𝑥, 𝑥 , . . .
+2
+𝑦 = 𝛽 + 𝛽 𝑥 + 𝛽 𝑥 +
+Transformations polynomiales, exemple :
+-
+0 1 2
+3
+𝛽 𝑥
+3
+Codage Dummy des variables catégoriques
+-
+𝑥 = 𝑥 . 𝑥
+Interactions entre les variables, exemple :
+-
+3 1 2
+Machine Learning avec Python. Bassem Ben Hamed. Page 17
+Modèles linéaires généralisés
+Généralement
+𝑑
+ℎ (𝑥) = ∑ 𝜃 𝜙 (𝑥)
+𝜃 𝑗 𝑗
+𝑗=0
+𝜙 (), ∀𝑗 = 0,1, … , 𝑑
+où , sont les fonctions de base
+𝑗
+𝜙 (𝑥) = 1 𝜃
+Typiquement, , ainsi agit comme un biais
+0 0
+Plus simplement, on peut utiliser la base des fonctions linéaires
+𝜙 (𝑥) = 𝑥 , ∀𝑗 = 0,1, … , 𝑑
+𝑗 𝑗
+Machine Learning avec Python. Bassem Ben Hamed. Page 18
+Modèles linéaires généralisés
+Base de fonctions polynomiales
+𝑗
+𝜙 (𝑥) = 𝑥
+𝑗
+Une petite perturbation de 𝑥 affecte
+toutes la base des fonctions.
+Base de fonctions Gaussiennes
+2
+𝑥 − 𝜇
+𝑗
+𝜙 (𝑥) = exp −
+𝑗
+2
+2𝑠
+Une petite perturbation de 𝑥 n’affecte
+que les fonctions de base proches. 𝜇 et
+𝑖
+𝑠
+contrôlent l’emplacement et l’échelle
+(largeur).
+Machine Learning avec Python. Bassem Ben Hamed. Page 19
+Modèles linéaires généralisés
+Base de fonctions Sigmoïdes
+𝑥 − 𝜇
+𝑗
+𝜙 (𝑥) = 𝜎
+𝑗
+𝑠
+où
+1
+𝜎(𝑎) =
+1 + exp(−𝑎)
+Une petite perturbation de 𝑥 n’affecte
+que les fonctions de base proches. 𝜇 et
+𝑖
+𝑠
+contrôlent l’emplacement et l’échelle
+(pente).
+Machine Learning avec Python. Bassem Ben Hamed. Page 20
+Exemple d’ajustement d’une courbe polynomiale avec un
+modèle linéaire
+𝑝
+2 𝑝 𝑗
+𝑦 = 𝜃 + 𝜃 𝑥 + 𝜃 𝑥 + ⋯ + 𝜃 𝑥 = ∑ 𝜃 𝑥
+0 1 2 𝑝 𝑗
+𝑗=0
+Machine Learning avec Python. Bassem Ben Hamed. Page 21
+Modèles linéaires généralisés
+Modèle linéaire de base
+*
+𝑑
+ℎ (𝑥) = ∑ 𝜃 𝑥
+𝜃 𝑗 𝑗
+𝑗=0
+Modèle linéaire généralisé
+*
+𝑑
+ℎ (𝑥) = ∑ 𝜃 𝜙 (𝑥)
+𝜃 𝑗 𝑗
+𝑗=0
+* L’ajustement du modèle généralisé est exactement le même que le modèle
+de base (à moins d’utiliser l’astuce du noyau)
+Machine Learning avec Python. Bassem Ben Hamed. Page 22
+Vectorisation
+Avantages de la vectorisation
+*
+Equations plus compactes
+-
+Code plus rapide (en utilisant les bibliothèques optimisées de matrices)
+-
+Considérons notre modèle
+*
+𝑑
+ℎ (𝑥) = ∑ 𝜃 𝑥
+𝜃 𝑗 𝑗
+𝑗=0
+* Soit
+⊤
+ℎ (𝑥) = 𝜃 𝑥
+* On peut écrire le modèle dans la forme suivante :
+𝜃
+Machine Learning avec Python. Bassem Ben Hamed. Page 23
+Vectorisation
+Considérons notre modèle
+*
+𝑑
+(𝑖)
+(𝑖)
+ℎ 𝑥 = ∑ 𝜃 𝑥
+𝜃 𝑗
+𝑗
+𝑗=0
+* Soit
+ℎ (𝑥) = 𝐗𝜃
+* On peut écrire le modèle dans la forme suivante :
+𝜃
+Machine Learning avec Python. Bassem Ben Hamed. Page 24
+Vectorisation
+Pour la régression linéaire, la fonction coût s’écrit :
+Machine Learning avec Python. Bassem Ben Hamed. Page 25
+Forme normale
+𝜃
+Au lieu d’utiliser la descente de gradient, on peut trouver la valeur analytique de .
+-
+𝜕
+𝐽(𝜃) = 0
+Notons que la solution est lorsque .
+𝜕𝜃
+Dérivation
+-
+𝜃
+On dérive, puis on identifie à zéro et enfin on résout pour :
+Machine Learning avec Python. Bassem Ben Hamed. Page 26
+Forme normale
+𝜃 𝐗 𝐲
+Obtenir en utilisant directement et
+-
+⊤
+𝐗 𝐗
+Si n’est pas inversible (singulière), alors on va avoir besoin de :
+-
+Utiliser un pseudo-inverse à la place de l’inverse de la matrice, en python :
+*
+numpy.linlag.pinv(A).
+Supprimer les variables redondantes (linéairement dépendantes).
+*
+𝑑 ≤ 𝑛.
+Supprimer les extra-variables pour s’assurer que
+*
+Machine Learning avec Python. Bassem Ben Hamed. Page 27
+Descente de gradient vs Forme normale
+Descente de gradient Forme normale
+Nécessite plusieurs itérations. Non itérative.
+- -
+Besoin de choisir 𝛼. Pas besoin 𝛼.
+- -
+𝑛 𝑛 𝐗 ⊤ 𝐗 −1
+Fonctionne quand est grand. Lente si est grand (calculer est
+- -
+3
+Peut soutenir l’apprentissage progressif. d’ordre 𝑂 𝑛 )
+-
+Machine Learning avec Python. Bassem Ben Hamed. Page 28
+Améliorer l’apprentissage : Mise en échelle
+Idée : S’assurer que les variables d’entrées sont mise à la même échelle.
+Convergence plus rapide de l’algorithme de descente de gradient.
+Machine Learning avec Python. Bassem Ben Hamed. Page 29
+Standarisation des variables
+Mettre en échelle les variables pour avoir une moyenne nulle et une variance
+unitaire.
+𝑛
+1 (𝑖)
+Soit 𝜇 la moyenne de la variable : 𝜇 = ∑ 𝑥
+- 𝑗
+𝑗 𝑗 𝑗
+𝑛
+𝑖=1
+(𝑖)
+𝑥 −𝜇
+(𝑖) 𝑗
+𝑗
+Chaque valeur est remplacée par : 𝑥 ← , ∀𝑗 = 1, … , 𝑑 (pas le 𝑥 !)
+-
+0
+𝑗
+𝑠
+𝑗
+𝑠
+* est l’écart type de la variable 𝑗
+𝑗
+(𝑖)
+𝑥 −𝑚𝑖𝑛
+(𝑖) 𝑗
+𝑗
+𝑥 ← ∈
+On peut aussi utiliser la normalisation des variables :
+*
+𝑗
+𝑚𝑎𝑥 −𝑚𝑖𝑛
+𝑗 𝑗
+0,1 , ∀𝑗 = 1, … , 𝑑
+On doit appliquer la même transformation aux ensembles d’entraînement et de
+test.
+Les valeurs aberrantes peuvent causer des problèmes.
+Machine Learning avec Python. Bassem Ben Hamed. Page 30
+Qualité d’ajustement
+Sur-ajustement (Overfitting) :
+L’hypothèse d’apprentissage correspond très bien à l’ensemble d’entraînement
+𝐽(𝜃) ≃ 0
+( ), mais échoue à la généralisation de nouvelles variables.
+Machine Learning avec Python. Bassem Ben Hamed. Page 31
+Régularisation
+C’est une méthode pour contrôler automatiquement la complexité
+-
+de l’hypothèse d’apprentissage.
+𝜃
+Idée : Pénaliser pour les grandes valeurs de .
+-
+𝑗
+Peut s’intégrer dans la fonction coût.
+*
+Fonctionne bien lorsqu’on a beaucoup de features, chacun
+*
+contribue un peu à prédire l’étiquette.
+On peut aussi remédier au problème de sur-ajustement par
+-
+l’élimination de features (on peut le faire manuellement ou via un
+modèle de sélection).
+Machine Learning avec Python. Bassem Ben Hamed. Page 32
+Régularisation
+Fonction objective pour la régression linéaire
+𝜆 𝜆 ≥ 0
+- est le paramètre de régularisation ( )
+𝜃
+Pas de régularisation pour !
+-
+0
+Machine Learning avec Python. Bassem Ben Hamed. Page 33
+Comprendre la régularisation
+𝑑
+2 2
+∑ 𝜃 =∥ 𝜃 ∥
+Notons que : , c’est l’amplitude du vecteur de coefficients.
+𝑗 1:𝑑 2
+𝑗=1
+On peut aussi penser à cela
+𝑑 ⃗
+2
+2
+∑ 𝜃 − 0 =∥ 𝜃 − 0 ∥
+,
+𝑗 1:𝑑 2
+𝑗=1
+𝐿
+La -régularisation approche les coefficients à zéro.
+2
+Machine Learning avec Python. Bassem Ben Hamed. Page 34
+Comprendre la régularisation
+𝜆 → +∞
+Qu’est ce qui se produit lorsque ?
+Machine Learning avec Python. Bassem Ben Hamed. Page 35
+Régulariser la régression linéaire
+Machine Learning avec Python. Bassem Ben Hamed. Page 36
+Régulariser la régression linéaire
+- On intègre la régularisation à la solution sous la forme normale
+𝜕
+𝐽(𝜃) = 0
+On peut dériver de la même façon, puis résoudre
+-
+𝜕𝜃
+𝜆 > 0
+On peut vérifier que pour , l’inverse de la matrice précédente existe
+-
+Machine Learning avec Python. Bassem Ben Hamed. Page 37

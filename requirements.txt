@@ -1,0 +1,11 @@
+pdfplumber
+transformers
+sentence-transformers
+torch
+faiss-cpu
+auto-gptq
+optimum
+gradio
+sentence-transformers
+nltk
+scikit-learn

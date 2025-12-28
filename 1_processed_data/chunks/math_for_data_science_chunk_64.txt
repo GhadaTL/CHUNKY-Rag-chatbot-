@@ -1,0 +1,1 @@
+a linear combination t v +t v +   +t v is trivial if all the coefficients 1 1 2 2 d d are zero, t   t         t   0. otherwise it is non-trivial, if at least one 1 2 d coefficient is not zero. a linear combination t v +t v +   +t v vanishes 1 1 2 2 d d if it equals the zero vector, t v +t v +   +t v  0.

@@ -1,0 +1,1 @@
+(cid 112) p(1 p) n to compute the confidence interval (l,u), we solve  x   p  z      (6.2.1) (cid 112) p(1 p) n for p. but (6.2.1) may be rewritten as a quadratic equation in p, leading to the approximate solution z  (cid 113) l,u  x     x        x (1 x ). n from here we obtain the margin of error z  (cid 113)        x (1 x ).

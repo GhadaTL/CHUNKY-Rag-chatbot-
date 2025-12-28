@@ -1,0 +1,1 @@
+if x , x , ..., x is a dataset of points, and v , v , ..., v is the cor- 1 2 n 1 2 n responding centered dataset, then the variance matrix q is the average of tensor products ( 1.5), v  v +v  v +   +v  v q  1 1 2 2 n n. n letabethematrixwithcolumnsv ,v ,...,v .by(2.2.9),thelastequation 1 2 n is the same as 1 q  aat. (2.2.14) n let dataset be the iris dataset.

@@ -1,0 +1,1 @@
+this interpretation is relevant to computing gradients in networks, specifically backpropagation  4.4,  7.2. these two interpretations work together when training neural networks,  7.4. for the first interpretation of the chain rule, suppose the components x , 1 x , ..., x are functions of a single variable t (usually time), so we have 2 d x  x (t), x  x (t), ..., x  x (t).

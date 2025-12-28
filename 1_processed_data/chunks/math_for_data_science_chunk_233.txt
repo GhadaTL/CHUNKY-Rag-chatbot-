@@ -1,0 +1,1 @@
+we conclude multiplication of probabilities  independent coin-tossing withtheconditionalprobabilitydefinition(5.1.5),acoinhasnomem- ory between successive tosses iff the probabilities at distinct tosses multiply, prob(x  a ,x  a ,...) prob(x  a )prob(x  a )... 1 1 2 2 1 1 2 2 (5.1.7) 5.1. binomialprobability 273 here a , a , ... are 0 or 1.

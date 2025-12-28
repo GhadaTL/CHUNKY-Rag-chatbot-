@@ -1,0 +1,1 @@
+page 12 descente de gradient pour la r gression lin aire     1   2 ( ) ( )                         2        1 2   1     ( ) ( )                      2      1   0 1         ( ) ( ) ( ) ( )                                          1   0     0 1     ( ) ( ) ( )                           1   0 machine learning avec python. bassem ben hamed.

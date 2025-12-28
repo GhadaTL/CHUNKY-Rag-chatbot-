@@ -1,0 +1,1 @@
+n n n now let x , x , ... be a sequence of vectors in rd, and let v be a vector  1 2 then x  v, x  v, ... are scalars, so, from the previous paragraph, there is a 1 2 subsequence x   v (depending on v) converging to some x . n v let e , e , ..., e be the standard basis in rd.

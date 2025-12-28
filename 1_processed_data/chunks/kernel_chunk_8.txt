@@ -1,0 +1,1 @@
+cependant, il convient de noter que dans le contexte de l apprentissage automatique, certains auteurs ont choisi d utiliser  a la place le terme  noyau d efini positif  pour d esigner une matrice de noyau d efinie positive ou ont utilis e de nouveaux termes comme  noyau semi-d efini positif .

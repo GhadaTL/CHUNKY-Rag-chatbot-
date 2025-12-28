@@ -1,0 +1,1 @@
+in fact this is so, but the degree is n 1, not n. we will show independence of sample mean and sample variance let z , z , ..., z be independent standard normal random vari- 1 2 n ables, let z  be the sample mean, and let s2 be the sample variance. then (n 1)s2 is chi-squared with degree n 1, and z  and s2 are independent.
